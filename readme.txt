@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel slider, image slider, image carousel, content carousel
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -19,7 +19,7 @@ Professionally showcase your carousel slider with the Content Slider Block plugi
 
 It is very effective in presenting your slider nicely. There are many options that you can use to decorate your carousel slider in any color you like.
 
-Customization is at the core of the Content Slider Block. With the ability to tailor each slide's background to your liking—whether it's a
+Customization is at the core of the Content Slider Block. With the ability to tailor each slide's background to your liking-whether it's a
 - vibrant gradient
 - captivating image
 - or sleek color palette.
@@ -204,6 +204,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 3.2.2 - 26 Oct 2026 =
+* **Security:** Fixed a stored XSS through the slide button link and style settings, reported by Patchstack
+* **Security:** Slider attributes are now sanitized on the server before they reach the page
 
 = 3.2.1 - 11 Jun 2026 =
 * **Update:** SDK

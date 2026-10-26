@@ -1,7 +1,16 @@
+import { sanitizeCSSValue } from '../../../../bpl-tools/utils/common';
 import { primaryColor, secondaryColor } from '../../../../bpl-tools/utils/data';
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getSpaceCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
+
+const aligns = ['left', 'center', 'right', 'justify'];
+
+const toNumber = value => {
+	const number = parseFloat(value);
+	return Number.isFinite(number) ? number : undefined;
+}
+
 const defaultChildPositions = [
 	{
 		top: 36,
@@ -26,6 +35,9 @@ const defaultChildPositions = [
 const Style = ({ attributes, id }) => {
 	const { slides = [], sliderWidth, sliderHeight, pageColor, pageWidth, pageHeight, pageBorder, prevNextColor, sliderAlign, isTitle, titleTypo, isDesc, descTypo, isBtn, btnTypo, btnPadding, btnBorder } = attributes;
 
+	const css = sanitizeCSSValue;
+	const align = aligns.includes(sliderAlign) ? sliderAlign : 'center';
+
 	const mainSl = `#${id}`;
 	const sliderSl = `${mainSl} .${prefix}`;
 	const gSlideSl = `${sliderSl} .swiper-slide`;
@@ -40,12 +52,12 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS(`${gSlideSl} .slideBtn`, btnTypo)?.styles}
 
 		${mainSl}{
-			text-align: ${sliderAlign};
-			height: ${sliderHeight};
+			text-align: ${align};
+			height: ${css(sliderHeight)};
 		}
 		${sliderSl}{
-			width: ${sliderWidth};
-			height: ${sliderHeight};
+			width: ${css(sliderWidth)};
+			height: ${css(sliderHeight)};
 		}
 
 		${gSlideSl} .slideBtn{
@@ -54,14 +66,14 @@ const Style = ({ attributes, id }) => {
 		}
 
 		${sliderSl} .swiper-pagination .swiper-pagination-bullet{
-			background: ${pageColor};
-			width: ${pageWidth};
-			height: ${pageHeight};
+			background: ${css(pageColor)};
+			width: ${css(pageWidth)};
+			height: ${css(pageHeight)};
 			${getBorderCSS(pageBorder)}
 		}
 		
 		${sliderSl} .swiper-button-prev, ${sliderSl} .swiper-button-next{
-			color: ${prevNextColor};
+			color: ${css(prevNextColor)};
 		}
 
 		@media (max-width: 768px) {
@@ -91,7 +103,7 @@ const Style = ({ attributes, id }) => {
 
 			let childElPositionCSS = '';
 			for (let i = 0; i < totalChild; i++) {
-				const { top, right, bottom, left } = childPositions[i] || {};
+				const [top, right, bottom, left] = ['top', 'right', 'bottom', 'left'].map(side => toNumber(childPositions[i]?.[side]));
 
 				const posV = top > bottom ? `bottom: ${bottom}%;` : `top: ${top}%;`;
 				const posH = left > right ? `right: ${right}%;` : `left: ${left}%;`;
@@ -104,10 +116,10 @@ const Style = ({ attributes, id }) => {
 					${getBackgroundCSS(background)}
 				}
 				${slideSl} .slideTitle{
-					color: ${titleColor || '#fff'};
+					color: ${css(titleColor) || '#fff'};
 				}
 				${slideSl} .slideDesc{
-					color: ${descColor || '#fff'};
+					color: ${css(descColor) || '#fff'};
 				}
 				${slideSl} .slideBtn{
 					${getColorsCSS(btnColors) || `color: #fff; background: ${primaryColor};`}
@@ -118,7 +130,7 @@ const Style = ({ attributes, id }) => {
 				${childElPositionCSS}
 			`;
 		}).join('')}
-		`.replace(/\s+/g, ' ')
+		`.replace(/\s+/g, ' ').replace(/</g, '')
 	}} />;
 }
 export default Style;

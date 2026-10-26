@@ -1,7 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation, Pagination, EffectFade, EffectCube, EffectCreative, EffectCoverflow, EffectFlip, EffectCards } from 'swiper/modules';
 
-import { sanitizeHTML } from '../../../../bpl-tools/utils/common';
+import { sanitizeHTML, sanitizeURL } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
 
@@ -54,7 +54,7 @@ const Slider = ({ attributes, initialSlide = 0, isBackend = false }) => {
 
 					{isDesc && description && <p className='slideDesc' dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}
 
-					{isBtn && btnText && <a href={isBackend ? '#' : btnLink} className='slideBtn' dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
+					{isBtn && btnText && <a href={isBackend ? '#' : sanitizeURL(btnLink) || '#'} className='slideBtn' dangerouslySetInnerHTML={{ __html: sanitizeHTML(btnText) }} />}
 				</div>
 			</SwiperSlide>
 		})}

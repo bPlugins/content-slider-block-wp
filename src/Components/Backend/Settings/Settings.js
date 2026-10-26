@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { withSelect } from '@wordpress/data';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, RangeControl, ToolbarGroup, ToolbarButton, Dashicon, ToggleControl, TabPanel, __experimentalUnitControl as UnitControl, SelectControl } from '@wordpress/components';
@@ -42,11 +42,11 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 		border: {},
 		position: 'center center',
 		childPositions: defaultChildPositions,
-		title: `Slide Title ${slides.length + 1}`,
+		title: sprintf(/* translators: %d: Slide number. */ __('Slide Title %d', 'content-slider-block'), slides.length + 1),
 		titleColor: '#fff',
-		description: `This content area describes slider ${slides.length + 1} descriptions/details.`,
+		description: sprintf(/* translators: %d: Slide number. */ __('This content area describes slider %d descriptions/details.', 'content-slider-block'), slides.length + 1),
 		descColor: '#fff',
-		btnText: `Button ${slides.length + 1}`,
+		btnText: sprintf(/* translators: %d: Slide number. */ __('Button %d', 'content-slider-block'), slides.length + 1),
 		btnLink: '#',
 		btnColors: { color: '#fff', bg: primaryColor },
 		btnHovColors: { color: '#fff', bg: secondaryColor }
@@ -80,7 +80,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 
 
 					<PanelBody className='bPlPanelBody' title={__('Slides', 'content-slider-block')}>
-						<ItemsPanel {...itemsProps} newItem={newSlide} ItemSettings={ItemSettings} itemLabel='Slide' design='all' />
+						<ItemsPanel {...itemsProps} newItem={newSlide} ItemSettings={ItemSettings} itemLabel={__('Slide', 'content-slider-block')} design='all' />
 					</PanelBody>
 
 
@@ -252,7 +252,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 				<ToolbarButton label={__('Add New Slide', 'content-slider-block')} onClick={addSlide} ><Dashicon icon='plus' /></ToolbarButton>
 			</ToolbarGroup>
 
-			<AlignmentToolbar value={sliderAlign} onChange={val => setAttributes({ sliderAlign: val })} describedBy={__('Slider Alignment')} alignmentControls={[
+			<AlignmentToolbar value={sliderAlign} onChange={val => setAttributes({ sliderAlign: val })} describedBy={__('Slider Alignment', 'content-slider-block')} alignmentControls={[
 				{ title: __('Slider in left', 'content-slider-block'), align: 'left', icon: 'align-left' },
 				{ title: __('Slider in center', 'content-slider-block'), align: 'center', icon: 'align-center' },
 				{ title: __('Slider in right', 'content-slider-block'), align: 'right', icon: 'align-right' }
