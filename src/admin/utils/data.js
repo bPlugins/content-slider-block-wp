@@ -4,8 +4,36 @@ import { gutenbergTabIcon } from './icons';
 
 const slug = 'content-slider-block';
 
+export const bfcmBannerInfo = {
+	pluginName: 'Content Slider Block',
+	slug,
+	brandName: 'CONTENT SLIDER BLOCK',
+	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
+	badgeText: __('Save 45%', 'content-slider-block'),
+	heading: __('Black Friday Sale: Upgrade to Content Slider Block Pro', 'content-slider-block'),
+	description: __('Get 45% off on Content Slider Block Pro this Black Friday!<br />Unlock 3D slider effects, slide sorting, advanced autoplay controls, and shortcodes.', 'content-slider-block'),
+	features: [
+		__('Sortable Slides', 'content-slider-block'),
+		__('Cube, Coverflow, Flip & Cards Effects', 'content-slider-block'),
+		__('Advanced Autoplay & Interaction Controls', 'content-slider-block'),
+		__('Shortcode Integration', 'content-slider-block')
+	],
+	ctaText: __('Unlock PRO Features →', 'content-slider-block'),
+	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
+	endDate: '2026-12-05T23:59:59',
+	colors: {
+		brandBg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
+		brandBorder: '#a7f3d0',
+		brandColor: '#065f46',
+		badgeBg: '#ecfdf5',
+		badgeColor: '#065f46',
+		buttonBg: '#059669',
+		buttonColor: '#ffffff'
+	}
+};
+
 export const dashboardInfo = (info) => {
-	const { version, startUrl, adminUrl = '', licenseActiveNonce } = info;
+	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', startUrl, adminUrl = '', licenseActiveNonce, currentUser = null } = info;
 
 	return {
 		name: `Content Slider Block`,
@@ -13,7 +41,12 @@ export const dashboardInfo = (info) => {
 		description: __('Professionally showcase your carousel slider with the Content Slider Block plugin. This plugin adds a new block in the Block Editor by which you can create a professional-looking content slider!', 'content-slider-block'),
 		slug,
 		version,
+		isPremium,
+		isBFCMDismissed,
+		dismissNonce,
+		bfcmBanner: bfcmBannerInfo,
 		adminUrl,
+		currentUser,
 		displayOurPlugins: true,
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
@@ -73,6 +106,13 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '3.2.3 - 17 Nov 2026',
+			type: 'new',
+			list: [
+				'<strong>Improvement:</strong> Fix minor issues.'
+			]
+		},
 		{
 			version: '3.2.2 - 26 Oct 2026',
 			type: 'security',
