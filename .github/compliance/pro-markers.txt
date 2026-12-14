@@ -16,6 +16,5 @@ post_type=csb\b
 \[csb id=
 FrontShortCode
 
-# "Delete data on uninstall" setting (Pro's includes/Options.php)
-csbSaveUninstallOption
-delete_data_on_uninstall
+# The Settings page ("Delete data on uninstall", Load Google Fonts) is in the free plugin too since 3.2.4: the
+# shared includes/Options.php moves Pro's old delete_data_on_uninstall into csbOptions, so it is no Pro marker.

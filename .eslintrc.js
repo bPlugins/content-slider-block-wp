@@ -18,7 +18,9 @@ module.exports = {
 		wp: 'readonly',
 		jQuery: 'readonly',
 		wpApiSettings: 'readonly',
-		csbpricingurl: 'readonly'
+		csbpricingurl: 'readonly',
+		csbgooglefonts: 'readonly',
+		csbgooglefontsurl: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

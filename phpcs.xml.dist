@@ -47,7 +47,7 @@
 		</properties>
 	</rule>
 
-	<!-- Globals, hooks and option names carry the plugin's prefix (CSB namespace, CSBPlugin, csb_options) -->
+	<!-- Globals, hooks and option names carry the plugin's prefix (CSB namespace, CSBPlugin, csbOptions) -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">

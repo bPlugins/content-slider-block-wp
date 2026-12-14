@@ -13,3 +13,4 @@ freemius.com          # "learn more" link in the Freemius Lite opt-in form, open
 reactrouter.com       # React Router error message text
 bit.ly                # Immer error message text
 dashboard.freemius.com  # Pro: "recover your license" link on the Activation page, opened only on click
+www.youtube.com       # bpl-tools getVideoLink() builds a watch link; this plugin sets no tutorial video, so it is never shown or requested

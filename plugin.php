@@ -2,15 +2,14 @@
 /**
  * Plugin Name: Content Slider Block
  * Description: Display your goal to your visitor in bountiful way with content slider block.
- * Version: 3.2.3
+ * Version: 3.2.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/content-slider-block/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: content-slider-block
  * Requires at least: 6.5
- * Tested up to: 7.1
  * Requires PHP: 7.4
  * @fs_premium_only /vendor/freemius, /includes/fs.php, /includes/admin/CPT.php, includes/LicenseActivation.php, /build/admin/post.asset.php, /build/admin/post.css, /build/admin/post.js
  * @fs_free_only /vendor/freemius-lite, /includes/fs-lite.php, /includes/admin/SubMenu.php
@@ -19,17 +18,49 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( function_exists( 'csb_fs' ) ) {
-	csb_fs()->set_basename( true, __FILE__ );
+/*
+ * Content Slider Block Pro contains everything this plugin does. While Pro is active this plugin stays
+ * idle, so the block and its settings are never loaded twice. It never deactivates Pro, or itself:
+ * the administrator decides which plugin to keep. Pro usually loads first and defines csb_fs();
+ * the active-plugins check covers the cases where this plugin loads first (for example when it is
+ * network-activated). The check is a function without a name, so a second copy can never clash.
+ */
+$csb_pro_is_active = static function () {
+	$plugins = wp_get_active_and_valid_plugins();
+	if ( is_multisite() ) {
+		$plugins = array_merge( $plugins, wp_get_active_network_plugins() );
+	}
+
+	foreach ( $plugins as $plugin ) {
+		if ( 0 === strpos( plugin_basename( $plugin ), 'content-slider-block-pro/' ) ) {
+			return true;
+		}
+	}
+
+	return false;
+};
+
+if ( function_exists( 'csb_fs' ) || $csb_pro_is_active() ) {
+	add_action( 'admin_notices', static function () {
+		global $pagenow;
+		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-info"><p>%s</p></div>',
+			esc_html__( 'Content Slider Block Pro is active, so the free Content Slider Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'content-slider-block' )
+		);
+	} );
 }else{
 	// Constant
-	define( 'CSB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '3.2.3' );
+	define( 'CSB_VERSION', '3.2.4' );
 	define( 'CSB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CSB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 	require_once CSB_DIR_PATH . 'includes/fs-lite.php';
 	require_once CSB_DIR_PATH . 'includes/admin/SubMenu.php';
 	require_once CSB_DIR_PATH . 'includes/Sanitizer.php';
+	require_once CSB_DIR_PATH . 'includes/Options.php';
 
 	if( !class_exists( 'CSBPlugin' ) ){
 		/**
@@ -54,7 +85,6 @@ if ( function_exists( 'csb_fs' ) ) {
 				add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
 
 				add_filter( 'plugin_action_links', [$this, 'pluginActionLinks'], 10, 2 );
-				add_action( 'wp_ajax_csb_dismiss_bfcm_banner', [$this, 'ajaxDismissBFCM'] );
 				add_filter( 'default_title', [$this, 'defaultTitle'], 10, 2 );
 				add_filter( 'default_content', [$this, 'defaultContent'], 10, 2 );
 			}
@@ -68,7 +98,7 @@ if ( function_exists( 'csb_fs' ) ) {
 			 * @return string	The filtered post title.
 			 */
 			function defaultTitle( $title, $post ) {
-				if ( 'page' === $post->post_type && isset( $_GET['title'] ) ) {
+				if ( 'page' === $post->post_type && isset( $_GET['title'] ) && current_user_can( 'edit_pages' ) ) {
 					$nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
 
 					if ( wp_verify_nonce( $nonce, 'csbCreatePage' ) ) {
@@ -87,7 +117,7 @@ if ( function_exists( 'csb_fs' ) ) {
 			 * @return string	The filtered post content.
 			 */
 			function defaultContent( $content, $post ) {
-				if ( 'page' === $post->post_type && isset( $_GET['content'] ) ) {
+				if ( 'page' === $post->post_type && isset( $_GET['content'] ) && current_user_can( 'edit_pages' ) ) {
 					$nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
 
 					if ( wp_verify_nonce( $nonce, 'csbCreatePage' ) ) {
@@ -95,66 +125,6 @@ if ( function_exists( 'csb_fs' ) ) {
 					}
 				}
 				return $content;
-			}
-
-			/**
-			 * Checks whether the current user has dismissed the BFCM promotion in csb_options.
-			 *
-			 * @param int $user_id
-			 * @return bool
-			 */
-			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options   = get_option( 'csb_options', [] );
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? $options['bfcm_2026_dismissed']
-					: [];
-				return in_array( (int) $user_id, array_map( 'intval', $dismissed ), true );
-			}
-
-			/**
-			 * Records the user dismissal inside the csb_options array in wp_options.
-			 *
-			 * @param int $user_id
-			 * @return bool
-			 */
-			public static function dismissBFCMPromotion( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options = get_option( 'csb_options', [] );
-				if ( ! is_array( $options ) ) {
-					$options = [];
-				}
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? array_map( 'intval', $options['bfcm_2026_dismissed'] )
-					: [];
-				$user_id = (int) $user_id;
-				if ( ! in_array( $user_id, $dismissed, true ) ) {
-					$dismissed[] = $user_id;
-					$options['bfcm_2026_dismissed'] = array_values( array_unique( $dismissed ) );
-					update_option( 'csb_options', $options );
-				}
-				return true;
-			}
-
-			/**
-			 * Handles AJAX request to dismiss the BFCM promotional banner.
-			 *
-			 * @return void
-			 */
-			public function ajaxDismissBFCM() {
-				check_ajax_referer( 'csb_dismiss_bfcm', 'nonce' );
-				self::dismissBFCMPromotion();
-				wp_send_json_success();
 			}
 
 			/**
@@ -169,20 +139,7 @@ if ( function_exists( 'csb_fs' ) ) {
 				if( plugin_basename( __FILE__ ) === $file ) {
 					$helpDemosLink = admin_url( 'tools.php?page=content-slider-block#/welcome' );
 
-					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'content-slider-block' ) );
-
-					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
-					$isPremium = function_exists( 'csb_fs' ) && csb_fs()->can_use_premium_code();
-
-					if ( ! $isExpired && ! $isPremium ) {
-						$bfcmUrl = 'https://bplugins.com/products/content-slider-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-							esc_url( $bfcmUrl ),
-							'color: #dc2626; font-weight: 700;',
-							__( 'Upgrade to Pro & Save 45% This BFCM!', 'content-slider-block' )
-						);
-					}
+					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $helpDemosLink ), 'color:#FF7A00;font-weight:bold', esc_html__( 'Help & Demos', 'content-slider-block' ) );
 				}
 	
 				return $links;
@@ -199,6 +156,12 @@ if ( function_exists( 'csb_fs' ) ) {
 				// Core registers block.json scripts without a path, so local JSONs need this explicitly
 				wp_set_script_translations( 'csb-content-slider-block-editor-script', 'content-slider-block', CSB_DIR_PATH . 'languages' );
 				wp_set_script_translations( 'csb-content-slider-block-view-script', 'content-slider-block', CSB_DIR_PATH . 'languages' );
+
+				// Whether a font chosen in the slider's Typography may load from Google Fonts: off until an administrator
+				// turns on "Load Google Fonts" (Settings page). `var`, so a page that loads both scripts doesn't declare it twice.
+				$data = 'var csbgooglefonts = ' . wp_json_encode( \CSB\Options::googleFonts() ) . ';';
+				wp_add_inline_script( 'csb-content-slider-block-editor-script', $data, 'before' );
+				wp_add_inline_script( 'csb-content-slider-block-view-script', $data, 'before' );
 			}
 
 			/**
@@ -237,7 +200,11 @@ if ( function_exists( 'csb_fs' ) ) {
 			 * @since 1.0.0
 			 */
 			function enqueueBlockEditorAssets(){
-				wp_add_inline_script( 'csb-content-slider-block-editor-script', 'const csbpricingurl = "'. admin_url( 'tools.php?page=content-slider-block#/pricing' ) .'";', 'before' );
+				// Where an administrator can turn Google Fonts on, shown by the Typography control while they are off
+				$fonts_url = ! \CSB\Options::googleFonts() && current_user_can( 'manage_options' ) ? admin_url( 'tools.php?page=content-slider-block#/settings' ) : '';
+				wp_add_inline_script( 'csb-content-slider-block-editor-script', 'var csbgooglefontsurl = ' . wp_json_encode( $fonts_url ) . ';', 'before' );
+
+				wp_add_inline_script( 'csb-content-slider-block-editor-script', 'const csbpricingurl = ' . wp_json_encode( admin_url( 'tools.php?page=content-slider-block#/pricing' ) ) . ';', 'before' );
 			}
 
 			/**
@@ -250,14 +217,16 @@ if ( function_exists( 'csb_fs' ) ) {
 					id='csbDashboard'
 					data-info='<?php echo esc_attr( wp_json_encode( [
 						'version' => CSB_VERSION,
-						'isPremium' => function_exists( 'csb_fs' ) && csb_fs()->can_use_premium_code(),
-						'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
-						'dismissNonce' => wp_create_nonce( 'csb_dismiss_bfcm' ),
 						'adminUrl' => admin_url(),
 						'currentUser' => [
 							'name' => wp_get_current_user()->display_name,
 						],
-						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( 'Content Slider Block' ) . '&content=' . rawurlencode( '<!-- wp:csb/content-slider-block /-->' ) . '&nonce=' . wp_create_nonce( 'csbCreatePage' ) )
+						'startUrl' => admin_url( 'post-new.php?post_type=page&title=' . rawurlencode( 'Content Slider Block' ) . '&content=' . rawurlencode( '<!-- wp:csb/content-slider-block /-->' ) . '&nonce=' . wp_create_nonce( 'csbCreatePage' ) ),
+						// Settings page: the saved values and the nonces of their AJAX saves
+						'deleteDataOnUninstall' => \CSB\Options::deleteDataOnUninstall(),
+						'uninstallNonce' => wp_create_nonce( 'csbSaveUninstallOption' ),
+						'googleFonts' => \CSB\Options::googleFonts(),
+						'googleFontsNonce' => wp_create_nonce( 'csbSaveGoogleFonts' ),
 					] ) ); ?>'
 				></div>
 			<?php }

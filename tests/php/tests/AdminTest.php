@@ -1,66 +1,105 @@
 <?php
 /**
- * Admin-side requests: the banner dismissal (AJAX) and the "create a page" link from the dashboard.
+ * Admin-side requests: the Settings page (AJAX), the options move, and the "create a page" link
+ * from the dashboard.
  *
  * @package CSB
  */
 
 /**
- * Both take input from the request, so both are gated by a nonce.
+ * Each takes input from the request, so each is gated by a nonce and a capability.
  */
 class AdminTest extends WP_Ajax_UnitTestCase {
 
 	/**
-	 * Runs the dismissal handler and returns whether it answered with success.
-	 *
-	 * @return bool|null Null when the request was refused before an answer.
+	 * The Black Friday banner and its dismissal handler are gone.
 	 */
-	private function dismiss() {
+	public function test_no_sale_banner_dismissal() {
+		$this->assertFalse( has_action( 'wp_ajax_csb_dismiss_bfcm_banner' ) );
+		$this->assertArrayNotHasKey( 'bfcmDismissed', CSB\Options::defaults() );
+	}
+
+	/**
+	 * Runs an AJAX action and returns its decoded JSON answer (null when it died without one).
+	 *
+	 * @param string $action AJAX action.
+	 * @return array|null
+	 */
+	private function ajax( $action ) {
 		try {
-			$this->_handleAjax( 'csb_dismiss_bfcm_banner' );
+			$this->_handleAjax( $action );
 		} catch ( WPAjaxDieContinueException $e ) {
 			unset( $e );
 		} catch ( WPAjaxDieStopException $e ) {
-			return null;
+			unset( $e );
 		}
 		$response = json_decode( $this->_last_response, true );
-		return is_array( $response ) ? ! empty( $response['success'] ) : null;
+		$this->_last_response = '';
+		return is_array( $response ) ? $response : null;
 	}
 
 	/**
-	 * Without a valid nonce the request is refused and nothing is stored.
+	 * Both Settings switches need their nonce and manage_options, and an administrator turns them on and off.
 	 */
-	public function test_dismiss_requires_nonce() {
-		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
+	public function test_settings_need_nonce_and_capability() {
+		foreach ( [ 'csbSaveUninstallOption' => 'deleteDataOnUninstall', 'csbSaveGoogleFonts' => 'googleFonts' ] as $action => $key ) {
+			wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+			$_POST['enabled'] = 'true';
+			$_POST['nonce']   = 'not-a-nonce';
+			$response         = $this->ajax( $action );
+			$this->assertEmpty( $response['success'] ?? false, "$action: a bad nonce is refused" );
+			$this->assertFalse( CSB\Options::getOptions()[ $key ] );
 
-		$_POST['nonce'] = 'not-a-nonce';
-		$this->assertNotTrue( $this->dismiss() );
-		$this->assertFalse( CSBPlugin::isBFCMPromotionDismissed() );
-		$this->assertSame( [], get_option( 'csb_options', [] ) );
+			wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
+			$_POST['nonce'] = wp_create_nonce( $action );
+			$response       = $this->ajax( $action );
+			$this->assertFalse( $response['success'], "$action: a subscriber is refused" );
+			$this->assertFalse( CSB\Options::getOptions()[ $key ] );
+
+			wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+			$_POST['nonce'] = wp_create_nonce( $action );
+			$response       = $this->ajax( $action );
+			$this->assertTrue( $response['success'] );
+			$this->assertTrue( CSB\Options::getOptions()[ $key ] );
+
+			$_POST['enabled'] = 'false';
+			$this->ajax( $action );
+			$this->assertFalse( CSB\Options::getOptions()[ $key ] );
+		}
 	}
 
 	/**
-	 * With a valid nonce the banner is dismissed for the current user only.
+	 * The options of earlier versions move into csbOptions once, and the old rows are deleted.
 	 */
-	public function test_dismiss_is_per_user() {
-		$other = self::factory()->user->create( [ 'role' => 'administrator' ] );
-		$user  = self::factory()->user->create( [ 'role' => 'subscriber' ] );
-		wp_set_current_user( $user );
+	public function test_legacy_options_move_into_csbOptions() {
+		delete_option( 'csbOptions' );
+		update_option( 'csb_options', [ 'delete_data_on_uninstall' => true, 'bfcm_2026_dismissed' => [ 5, '7', 5 ] ] );
+		update_option( 'csb_user_type', 'pro' );
 
-		$_POST['nonce'] = wp_create_nonce( 'csb_dismiss_bfcm' );
-		$this->assertTrue( $this->dismiss() );
-
-		$this->assertTrue( CSBPlugin::isBFCMPromotionDismissed( $user ) );
-		$this->assertFalse( CSBPlugin::isBFCMPromotionDismissed( $other ) );
-		$this->assertSame( [ $user ], get_option( 'csb_options' )['bfcm_2026_dismissed'] );
+		$options = CSB\Options::getOptions();
+		$this->assertTrue( $options['deleteDataOnUninstall'] );
+		$this->assertFalse( $options['googleFonts'] );
+		$this->assertArrayNotHasKey( 'bfcmDismissed', $options, 'The banner dismissals are dropped' );
+		$this->assertFalse( get_option( 'csb_options' ) );
+		$this->assertFalse( get_option( 'csb_user_type' ) );
+		$this->assertIsArray( get_option( 'csbOptions' ) );
 	}
 
 	/**
-	 * The dashboard's "create a page" link fills the title and content only with its nonce, and the
-	 * content goes through wp_kses_post().
+	 * The dashboard's "create a page" link fills the title and content only with its nonce, for a user
+	 * who can edit pages, and the content goes through wp_kses_post().
 	 */
 	public function test_default_title_and_content_need_the_nonce() {
 		$post = (object) [ 'post_type' => 'page' ];
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
+		$_GET['title']   = 'Slider page';
+		$_GET['content'] = '<!-- wp:csb/content-slider-block /-->';
+		$_GET['nonce']   = wp_create_nonce( 'csbCreatePage' );
+		$this->assertSame( '', apply_filters( 'default_title', '', $post ), 'A user who cannot edit pages gets nothing' );
+		$this->assertSame( '', apply_filters( 'default_content', '', $post ) );
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'editor' ] ) );
 
 		$_GET['title']   = 'Slider page';
 		$_GET['content'] = '<!-- wp:csb/content-slider-block /--><script>alert(1)</script>';

@@ -1,12 +1,17 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation, Pagination, EffectFade, EffectCube, EffectCreative, EffectCoverflow, EffectFlip, EffectCards } from 'swiper/modules';
+import { Autoplay, Navigation, Pagination, EffectFade } from 'swiper/modules';
 
 import { sanitizeHTML, sanitizeURL } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
 
+// Transition effects of this version. A block saved with another effect shows the slide effect
+const effects = ['slide', 'fade'];
+
 const Slider = ({ attributes, initialSlide = 0, isBackend = false }) => {
 	const { slides = [], columns, columnGap, isLoop, isTouchMove, speed, isAutoplay, effect, isPage, isPageClickable, isPageDynamic, isPrevNext, isTitle, isDesc, isBtn } = attributes;
+
+	const sliderEffect = effects.includes(effect) ? effect : 'slide';
 
 	return <Swiper
 		className={prefix}
@@ -15,25 +20,14 @@ const Slider = ({ attributes, initialSlide = 0, isBackend = false }) => {
 		slidesPerView={columns.mobile}
 		breakpoints={{ 576: { slidesPerView: columns.tablet }, 768: { slidesPerView: columns.desktop } }}
 		spaceBetween={columnGap}
-		modules={[Autoplay, Navigation, Pagination, EffectFade, EffectCube, EffectCreative, EffectCoverflow, EffectFlip, EffectCards]}
+		modules={[Autoplay, Navigation, Pagination, EffectFade]}
 		loop={isLoop}
 		allowTouchMove={isBackend ? false : isTouchMove}
 		grabCursor={isBackend ? false : isTouchMove}
 		speed={speed * 1000}
 		autoplay={isAutoplay && !isBackend}
-		effect={effect}
+		effect={sliderEffect}
 		fadeEffect={{ crossFade: false }}
-		cubeEffect={{ shadow: false, slideShadows: false }}
-		creativeEffect={{
-			prev: {
-				shadow: true,
-				translate: ['-120%', 0, -500],
-			},
-			next: {
-				shadow: true,
-				translate: ['120%', 0, -500],
-			}
-		}}
 		pagination={isPage ? {
 			clickable: isPageClickable,
 			dynamicBullets: isPageDynamic,

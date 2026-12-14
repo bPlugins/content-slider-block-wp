@@ -5,7 +5,9 @@ import { PanelBody, PanelRow, RangeControl, ToolbarGroup, ToolbarButton, Dashico
 
 import { Label, ColorControl, Device, ItemsPanel, HelpPanel, Typography, BBlocksAds, Notice } from '../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../bpl-tools/Components/Deprecated';
-import { AdvertiseCard, PremiumBadge, PremiumPanel } from '../../../../../bpl-tools/ProControls';
+// Each upsell component from its own file: the ProControls index would also bundle the styles of every Pro control
+import PremiumBadge from '../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../../bpl-tools/ProControls/PremiumPanel';
 import { pxUnit, perUnit, emUnit, vhUnit } from '../../../../../bpl-tools/utils/options';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
@@ -136,17 +138,10 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 							<SelectControl value={effect}
 								onChange={val => {
 									setAttributes({ effect: val });
-									val === 'slide' && setAttributes({
+									['slide', 'fade'].includes(val) && setAttributes({
 										columns: { desktop: 1, tablet: 1, mobile: 1 },
 										sliderWidth: '100%',
-										sliderHeight: '400px',
-										sliderPadding: { vertical: '0px', horizontal: '0px' }
-									});
-									val === 'fade' && setAttributes({
-										columns: { desktop: 1, tablet: 1, mobile: 1 },
-										sliderWidth: '100%',
-										sliderHeight: '400px',
-										sliderPadding: { vertical: '0px', horizontal: '0px' }
+										sliderHeight: '400px'
 									});
 								}}
 								options={effects}
@@ -243,7 +238,6 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 				</>}
 			</>}</TabPanel>
 
-			<AdvertiseCard planLink={pricingUrl} />
 		</InspectorControls>
 
 

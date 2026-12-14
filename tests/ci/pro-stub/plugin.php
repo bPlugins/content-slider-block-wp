@@ -5,7 +5,7 @@
  * Version: 0.0.0
  *
  * The free plugin.php detects Pro by `function_exists( 'csb_fs' )` (Pro's full Freemius SDK defines it) and
- * then only calls csb_fs()->set_basename(). This stub defines the same function, with that one method.
+ * then stays idle (it never calls into Pro's SDK). This stub defines the same function.
  *
  * @package CSB
  */

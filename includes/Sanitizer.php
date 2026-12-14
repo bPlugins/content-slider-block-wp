@@ -14,7 +14,8 @@ if ( !class_exists( 'CSBSanitizer' ) ) {
 	 */
 	class CSBSanitizer {
 		const ALIGNS = [ 'left', 'center', 'right', 'justify' ];
-		const EFFECTS = [ 'slide', 'fade', 'cube', 'creative', 'coverflow', 'flip', 'cards' ];
+		// Transition effects of this version. A block saved with another effect is rendered with the slide effect.
+		const EFFECTS = [ 'slide', 'fade' ];
 		const LINK_TARGETS = [ '', '_blank' ];
 		const SLIDE_TEXT_KEYS = [ 'title', 'description', 'btnText' ];
 		const POSITION_PATTERN = '/^(top|center|bottom) (left|center|right)$/';

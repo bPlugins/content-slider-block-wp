@@ -2,38 +2,14 @@ import { __ } from '@wordpress/i18n';
 
 import { gutenbergTabIcon } from './icons';
 
+// Bundled with the plugin, so the dashboard loads no image from another server
+import logo from '../images/icon.png';
+import thumbnail from '../images/thumbnail.png';
+
 const slug = 'content-slider-block';
 
-export const bfcmBannerInfo = {
-	pluginName: 'Content Slider Block',
-	slug,
-	brandName: 'CONTENT SLIDER BLOCK',
-	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-	badgeText: __('Save 45%', 'content-slider-block'),
-	heading: __('Black Friday Sale: Upgrade to Content Slider Block Pro', 'content-slider-block'),
-	description: __('Get 45% off on Content Slider Block Pro this Black Friday!<br />Unlock 3D slider effects, slide sorting, advanced autoplay controls, and shortcodes.', 'content-slider-block'),
-	features: [
-		__('Sortable Slides', 'content-slider-block'),
-		__('Cube, Coverflow, Flip & Cards Effects', 'content-slider-block'),
-		__('Advanced Autoplay & Interaction Controls', 'content-slider-block'),
-		__('Shortcode Integration', 'content-slider-block')
-	],
-	ctaText: __('Unlock PRO Features →', 'content-slider-block'),
-	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-05T23:59:59',
-	colors: {
-		brandBg: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
-		brandBorder: '#a7f3d0',
-		brandColor: '#065f46',
-		badgeBg: '#ecfdf5',
-		badgeColor: '#065f46',
-		buttonBg: '#059669',
-		buttonColor: '#ffffff'
-	}
-};
-
 export const dashboardInfo = (info) => {
-	const { version, isPremium, isBFCMDismissed = false, dismissNonce = '', startUrl, adminUrl = '', licenseActiveNonce, currentUser = null } = info;
+	const { version, startUrl, adminUrl = '', licenseActiveNonce, currentUser = null, deleteDataOnUninstall = false, uninstallNonce = '', googleFonts = false, googleFontsNonce = '' } = info;
 
 	return {
 		name: `Content Slider Block`,
@@ -41,18 +17,12 @@ export const dashboardInfo = (info) => {
 		description: __('Professionally showcase your carousel slider with the Content Slider Block plugin. This plugin adds a new block in the Block Editor by which you can create a professional-looking content slider!', 'content-slider-block'),
 		slug,
 		version,
-		isPremium,
-		isBFCMDismissed,
-		dismissNonce,
-		bfcmBanner: bfcmBannerInfo,
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-			// proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
+			logo,
+			thumbnail,
 			video: '',
 			isYoutube: true
 		},
@@ -71,7 +41,12 @@ export const dashboardInfo = (info) => {
 		startButton: {
 			label: __('Start Now', 'content-slider-block'),
 			url: startUrl
-		}
+		},
+		// Settings page: the saved values and the nonces of their AJAX saves
+		deleteDataOnUninstall,
+		uninstallNonce,
+		googleFonts,
+		googleFontsNonce
 	}
 }
 
@@ -99,13 +74,24 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 3,
 						title: __('Configure Slider & Publish', 'content-slider-block'),
-						body: __('Select the parent block to configure layout settings in the sidebar: adjust slider height, transition effects, navigation/pagination, speed, and autoplay delay. Publish when ready.', 'content-slider-block')
+						body: __('Select the parent block to configure layout settings in the sidebar: adjust slider height, transition effects, navigation/pagination, speed, and autoplay. Publish when ready.', 'content-slider-block')
 					}
 				]
 			}
 		]
 	},
 	changelogs: [
+		{
+			version: '3.2.4 - 02 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Improvement:</strong> Admin dashboard and plugin page links updated.',
+				'<strong>Improvement:</strong> Fix minor issues.',
+				'<strong>New:</strong> Settings page with Load Google Fonts and Delete data on uninstall.',
+				'<strong>Privacy:</strong> Google Fonts are off by default; nothing loads from Google until an administrator turns them on.',
+				'<strong>Fix:</strong> Deleting the plugin removes its data only when Delete data on uninstall is on.'
+			]
+		},
 		{
 			version: '3.2.3 - 17 Nov 2026',
 			type: 'new',
@@ -167,16 +153,11 @@ export const welcomeInfo = (adminUrl) => ({
 		}
 	],
 	changelogsLimit: 5,
-	changelogsReadMoreLabel: __('View More Changelogs', 'content-slider-block'),
-	proFeatures: [
-		__('Sort your slides easily with sortable feature.', 'content-slider-block'),
-		__('Add custom border styles to every slide.', 'content-slider-block'),
-		__('Advanced autoplay with delay and interaction settings.', 'content-slider-block'),
-		__('Stunning effects like Cube, Coverflow and Flip.', 'content-slider-block'),
-		__('Enable free mode, sticky and keyboard control.', 'content-slider-block')
-	]
+	changelogsReadMoreLabel: __('View More Changelogs', 'content-slider-block')
 })
 
+// Each demo opens on the demo site in a new tab (bpl-tools Demos); the dashboard itself loads nothing from it.
+// Demos of Pro features say so in the title.
 export const demoInfo = {
 	allInOneLabel: __('See All Demos', 'content-slider-block'),
 	allInOneLink: '',
@@ -207,14 +188,14 @@ export const demoInfo = {
 		},
 		{
 			icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path d='M16 64C16 28.7 44.7 0 80 0H304c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H80c-35.3 0-64-28.7-64-64V64zM144 448c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16s-7.2-16-16-16H160c-8.8 0-16 7.2-16 16zM304 64H80V384H304V64z'/>`,
-			title: __('Hide Pagination-Navigation on Tablet and Mobile', 'content-slider-block'),
+			title: __('Hide Pagination-Navigation on Tablet and Mobile (Pro)', 'content-slider-block'),
 			type: 'iframe',
 			url: 'https://csb.bplugins.com/demo/hide-pagination-navigation-on-tablet-and-mobile/',
 			category: 'Responsive'
 		},
 		{
 			icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='mouse'><path d='M8 3a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 3m4 8a4 4 0 0 1-8 0V5a4 4 0 1 1 8 0zM8 0a5 5 0 0 0-5 5v6a5 5 0 0 0 10 0V5a5 5 0 0 0-5-5'/>`,
-			title: __('Slide on Mousewheel', 'content-slider-block'),
+			title: __('Slide on Mousewheel (Pro)', 'content-slider-block'),
 			type: 'iframe',
 			url: 'https://csb.bplugins.com/demo/slide-on-mousewheel/',
 			category: 'Interaction'
@@ -231,31 +212,31 @@ export const demoInfo = {
 				},
 				{
 					icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6V377.4c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4V134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1v-188L288 246.6v188z'/>`,
-					title: __('Cube Effect', 'content-slider-block'),
+					title: __('Cube Effect (Pro)', 'content-slider-block'),
 					type: 'iframe',
 					url: 'https://csb.bplugins.com/demo/cube-effect/'
 				},
 				{
 					icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path d='M192 32c17.7 0 32 14.3 32 32V199.5l111.5-66.9c15.2-9.1 34.8-4.2 43.9 11s4.2 34.8-11 43.9L254.2 256l114.3 68.6c15.2 9.1 20.1 28.7 11 43.9s-28.7 20.1-43.9 11L224 312.5V448c0 17.7-14.3 32-32 32s-32-14.3-32-32V312.5L48.5 379.4c-15.2 9.1-34.8 4.2-43.9-11s-4.2-34.8 11-43.9L129.8 256 15.5 187.4c-15.2-9.1-20.1-28.7-11-43.9s28.7-20.1 43.9-11L160 199.5V64c0-17.7 14.3-32 32-32z'/>`,
-					title: __('Creative Effect', 'content-slider-block'),
+					title: __('Creative Effect (Pro)', 'content-slider-block'),
 					type: 'iframe',
 					url: 'https://csb.bplugins.com/demo/creative-effect/'
 				},
 				{
 					icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='collection-fill'><path d='M0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6zM2 3a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 0-1h-11A.5.5 0 0 0 2 3m2-2a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7A.5.5 0 0 0 4 1'/>`,
-					title: __('Coverflow Effect', 'content-slider-block'),
+					title: __('Coverflow Effect (Pro)', 'content-slider-block'),
 					type: 'iframe',
 					url: 'https://csb.bplugins.com/demo/coverflow-effect/'
 				},
 				{
 					icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M105.1 202.6c7.7-21.8 20.2-42.3 37.8-59.8c62.5-62.5 163.8-62.5 226.3 0L386.3 160H352c-17.7 0-32 14.3-32 32s14.3 32 32 32H463.5c0 0 0 0 0 0h.4c17.7 0 32-14.3 32-32V80c0-17.7-14.3-32-32-32s-32 14.3-32 32v35.2L414.4 97.6c-87.5-87.5-229.3-87.5-316.8 0C73.2 122 55.6 150.7 44.8 181.4c-5.9 16.7 2.9 34.9 19.5 40.8s34.9-2.9 40.8-19.5zM39 289.3c-5 1.5-9.8 4.2-13.7 8.2c-4 4-6.7 8.8-8.1 14c-.3 1.2-.6 2.5-.8 3.8c-.3 1.7-.4 3.4-.4 5.1V432c0 17.7 14.3 32 32 32s32-14.3 32-32V396.9l17.6 17.5 0 0c87.5 87.4 229.3 87.4 316.7 0c24.4-24.4 42.1-53.1 52.9-83.7c5.9-16.7-2.9-34.9-19.5-40.8s-34.9 2.9-40.8 19.5c-7.7 21.8-20.2 42.3-37.8 59.8c-62.5 62.5-163.8 62.5-226.3 0l-.1-.1L125.6 352H160c17.7 0 32-14.3 32-32s-14.3-32-32-32H48.4c-1.6 0-3.2 .1-4.8 .3s-3.1 .5-4.6 1z'/>`,
-					title: __('Flip Effect', 'content-slider-block'),
+					title: __('Flip Effect (Pro)', 'content-slider-block'),
 					type: 'iframe',
 					url: 'https://csb.bplugins.com/demo/flip-effect/'
 				},
 				{
 					icon: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='card-heading'><path d='M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z'/><path d='M3 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5m0-5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5z'/>`,
-					title: __('Cards Effect', 'content-slider-block'),
+					title: __('Cards Effect (Pro)', 'content-slider-block'),
 					type: 'iframe',
 					url: 'https://csb.bplugins.com/demo/cards-effect/'
 				}
@@ -264,8 +245,17 @@ export const demoInfo = {
 	]
 }
 
+// The Settings page (bpl-tools Admin/Settings): its AJAX action and what uninstalling deletes while "Delete data on uninstall" is on
+export const settingsInfo = {
+	ajaxAction: 'csbSaveUninstallOption',
+	cleanupItems: [
+		__('Plugin settings, including Load Google Fonts and "Delete data on uninstall"', 'content-slider-block'),
+		__('Which users dismissed the Black Friday banner', 'content-slider-block')
+	]
+}
+
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+	logo, // Optional
 	pluginId: 14795,
 	planId: 24643,
 	licenses: [
@@ -281,3 +271,69 @@ export const pricingInfo = {
 		text: __('Best Value', 'content-slider-block')
 	}
 }
+
+/**
+ * Content Slider Block's plans, prices and features for the Pricing and Feature Comparison pages.
+ * Bundled with the plugin (plans and prices from bPlugins' product data for product 14795 on 14 Dec 2026),
+ * so those pages request nothing from another server. The feature lists follow the plugin itself
+ * (readme.txt and the block's settings): the free plugin has the Slide and Fade effects and the autoplay
+ * on/off switch; everything else listed under Pro needs Pro. Update it here when the plans or prices
+ * change; the checkout always shows the current price.
+ */
+const sharedFeatures = [
+	{ title: 'Set color, gradient, or image background for each slide' },
+	{ title: 'Title, Description, and Button for each slide' },
+	{ title: 'Set typography for the Title, Description, and Button' },
+	{ title: 'Specify link tab, padding, and border for the Button' },
+	{ title: 'Set different positions for the content, and drag the slide content' },
+	{ title: 'Set colors for the slide title and description, and button colors and hover colors' },
+	{ title: 'Apply different columns for responsive devices' },
+	{ title: 'Set column gap, width, and height to set your desired layout' },
+	{ title: 'Slider options like Loop, Touch Move, Slide Speed, and Autoplay' },
+	{ title: 'Slide and Fade effects' },
+	{ title: 'Show/Hide the Pagination and Navigation and configure their styles' },
+	{ title: 'Enable/Disable Pagination Clickable and Dynamic Bullets' }
+];
+
+export const productInfo = {
+	id: 14795,
+	plans: [
+		{
+			id: 24642,
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: sharedFeatures
+		},
+		{
+			id: 24643,
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, lifetime: 29.99 },
+				{ licenses: 3, lifetime: 79.99 },
+				{ licenses: null, lifetime: 199.99 }
+			],
+			features: [
+				...sharedFeatures,
+				{ title: 'Sort the slides' },
+				{ title: 'Border style for every single slide' },
+				{ title: 'Delay time option in autoplay' },
+				{ title: 'Disable on Interaction option in autoplay' },
+				{ title: 'Reverse Direction option in autoplay' },
+				{ title: 'Pause on Mouse Enter option in autoplay' },
+				{ title: 'Stop on Last Slide option in autoplay' },
+				{ title: 'Creative, Cube, Coverflow, Flip, and Cards effects' },
+				{ title: 'Free Mode option on drag slide' },
+				{ title: 'Sticky option in free mode' },
+				{ title: 'Slide with Keyboard control' },
+				{ title: 'Slide on Mousewheel option' },
+				{ title: 'Show/Hide pagination in different devices (tablet and mobile)' },
+				{ title: 'Show/Hide navigation in different devices (tablet and mobile)' },
+				{ title: 'Background and padding for the slider wrapper' },
+				{ title: 'Shortcode to use the slider anywhere' }
+			]
+		}
+	]
+};
