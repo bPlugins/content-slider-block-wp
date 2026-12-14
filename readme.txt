@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, carousel slider, image slider, image carousel, content carousel
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 3.2.4
+Stable tag: 3.3.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -205,26 +205,24 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 3.2.4 - 02 Dec 2026 =
-* **Improvement:** Admin dashboard and plugin page links updated.
-* **Improvement:** Fix minor issues.
-* **New:** Settings page in the dashboard (Tools > Content Slider > Settings) with Load Google Fonts and Delete data on uninstall.
+= 3.3.0 - 14 Dec 2026 =
+* **New:** Settings page (Tools > Content Slider > Settings) with Load Google Fonts and Delete data on uninstall.
 * **Privacy:** Google Fonts are off by default; nothing loads from Google until an administrator turns them on.
-* **Fix:** Deleting the plugin removes its options only when Delete data on uninstall is on.
-* **Improvement:** All settings are stored in one option, csbOptions; older options move into it automatically.
-* **Readme:** External services now lists every service the plugin can contact (usage tracking after opt-in, Google Fonts, Freemius checkout, demo site), and Source Code explains how to build the plugin.
-* **Privacy:** Pricing and Feature Comparison use plan details bundled with the plugin and no longer contact bplugins.com.
-* **Privacy:** The dashboard logo and thumbnail are bundled with the plugin; nothing loads from WordPress.org or bplugins.com.
-* **Fix:** The free plugin stays paused while Pro is active and never deactivates either plugin.
+* **Privacy:** Pricing, Feature Comparison and the dashboard images are bundled with the plugin; the dashboard no longer contacts bplugins.com or WordPress.org.
 * **Security:** The create-page shortcut checks the user's permissions, and admin links and scripts are escaped.
-* **Removed:** The Black Friday sale page, dashboard banner and Plugins-screen sale link.
+* **Improvement:** All settings are stored in one option, csbOptions; older options move into it automatically.
+* **Improvement:** The free plugin stays paused while Pro is active and never deactivates either plugin.
+* **Improvement:** Admin dashboard and plugin page links updated.
+* **Fix:** Deleting the plugin removes its settings only when Delete data on uninstall is on.
+* **Fix:** The block's stylesheet no longer sets a global body style on the front end.
 * **Fix:** Asset versions no longer change on every page load when WP_DEBUG is on.
-* **Fix:** Usage-tracking opt-in text uses the plugin's text domain; plugin header licence matches the readme.
-* **Removed:** Pro transition effects (Creative, Cube, Coverflow, Flip, Cards) are no longer in the free plugin; sliders saved with one use Slide.
-* **Removed:** Unused Pro control styles and the Pro-only admin script are no longer in the free build.
+* **Fix:** The usage-tracking opt-in text uses the plugin's text domain, and the plugin header licence matches the readme.
 * **Update:** Swiper 14.5.0 (navigation arrows are now SVG icons).
 * **Update:** Tested up to WordPress 7.2.
-* **Fix:** The block's stylesheet no longer sets a global body style on the front end.
+* **Removed:** Pro transition effects (Creative, Cube, Coverflow, Flip, Cards) are no longer in the free plugin; sliders saved with one fall back to Slide.
+* **Removed:** Unused Pro control styles and the Pro-only admin script.
+* **Removed:** The Black Friday sale page, dashboard banner and Plugins-screen sale link.
+* **Readme:** External services lists every service the plugin can contact, and Source Code explains how to build the plugin.
 
 = 3.2.3 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
@@ -331,7 +329,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/content-slider-block-wp](https://github.com/bPlugins/content-slider-block-wp)
-* **Source of each release:** every release from 3.2.4 on has a [tag](https://github.com/bPlugins/content-slider-block-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
+* **Source of each release:** every release from 3.3.0 on has a [tag](https://github.com/bPlugins/content-slider-block-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.0.0](https://github.com/bPlugins/bpl-tools/tree/v3.0.0)
 * **Usage-tracking opt-in (`vendor/freemius-lite`):** the Freemius Lite SDK, [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk), version [2.3.2](https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.2). Its `src` folder holds the source of `vendor/freemius-lite/build`.
 

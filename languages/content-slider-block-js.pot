@@ -2113,11 +2113,18 @@ msgid "Demos"
 msgstr ""
 
 #: build/index.js:1
+msgid "Slide Through Text or Media Content"
+msgstr ""
+
+#: build/index.js:1
 msgid "View More Changelogs"
 msgstr ""
 
 #: build/index.js:1
-msgid "Slide Through Text or Media Content"
+msgid ""
+"Professionally showcase your carousel slider with the Content Slider Block "
+"plugin. This plugin adds a new block in the Block Editor by which you can "
+"create a professional-looking content slider!"
 msgstr ""
 
 #: build/index.js:1
@@ -2126,13 +2133,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Default, Image Background"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Professionally showcase your carousel slider with the Content Slider Block "
-"plugin. This plugin adds a new block in the Block Editor by which you can "
-"create a professional-looking content slider!"
 msgstr ""
 
 #: build/index.js:1
