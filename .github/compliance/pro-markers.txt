@@ -1,0 +1,20 @@
+# Identifiers that only Pro code has. If one shows up in the free build, Pro code got bundled
+# into it (WordPress.org guideline 5: no locked features in the free plugin).
+# One Python regex per line; `#` starts a comment. Read by guidelines.py trialware.
+# Add a line whenever a new Pro feature gets a name of its own.
+
+# Licence activation (Pro's includes/LicenseActivation.php and the editor's licence flag)
+class\s+LicenseActivation
+_activate_license
+\bcsbpipecheck\b
+\bCSB_HAS_PRO\b
+\bcsbPlanClass\b
+
+# The csb post type and its [csb id=...] shortcode (Pro's includes/admin/CPT.php, the FrontShortCode panel)
+manage_csb_posts
+post_type=csb\b
+\[csb id=
+FrontShortCode
+
+# The Settings page ("Delete data on uninstall", Load Google Fonts) is in the free plugin too since 3.3.0: the
+# shared includes/Options.php moves Pro's old delete_data_on_uninstall into csbOptions, so it is no Pro marker.
