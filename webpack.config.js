@@ -23,8 +23,25 @@ const swiperAlias = (() => {
 	}
 })();
 
+// Swiper 14's CSS uses native CSS nesting, which older browsers (Safari < 16.5, Chrome < 120) drop.
+// postcss-nesting flattens it before the default PostCSS plugins (autoprefixer, cssnano) run.
+const withNesting = rules => rules.map(rule => Array.isArray(rule.use) ? {
+	...rule,
+	use: rule.use.map(loader => {
+		if (!loader || 'object' !== typeof loader || !String(loader.loader).includes('postcss-loader') || !loader.options?.postcssOptions) {
+			return loader;
+		}
+		const { postcssOptions } = loader.options;
+		return { ...loader, options: { ...loader.options, postcssOptions: { ...postcssOptions, plugins: [require('postcss-nesting'), ...(postcssOptions.plugins || [])] } } };
+	})
+} : rule);
+
 module.exports = {
 	...defaultConfig,
+	module: {
+		...defaultConfig.module,
+		rules: withNesting(defaultConfig.module.rules)
+	},
 	resolve: {
 		...defaultConfig.resolve,
 		alias: { ...defaultConfig.resolve?.alias, ...swiperAlias }

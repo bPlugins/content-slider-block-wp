@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Content Slider Block
- * Description: Display your goal to your visitor in bountiful way with content slider block.
+ * Description: Display your goal to your visitor in a beautiful way with content slider block.
  * Version: 3.3.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
@@ -203,8 +203,6 @@ if ( function_exists( 'csb_fs' ) || $csb_pro_is_active() ) {
 				// Where an administrator can turn Google Fonts on, shown by the Typography control while they are off
 				$fonts_url = ! \CSB\Options::googleFonts() && current_user_can( 'manage_options' ) ? admin_url( 'tools.php?page=content-slider-block#/settings' ) : '';
 				wp_add_inline_script( 'csb-content-slider-block-editor-script', 'var csbgooglefontsurl = ' . wp_json_encode( $fonts_url ) . ';', 'before' );
-
-				wp_add_inline_script( 'csb-content-slider-block-editor-script', 'const csbpricingurl = ' . wp_json_encode( admin_url( 'tools.php?page=content-slider-block#/pricing' ) ) . ';', 'before' );
 			}
 
 			/**

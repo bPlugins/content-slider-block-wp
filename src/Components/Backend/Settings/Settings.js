@@ -3,15 +3,13 @@ import { withSelect } from '@wordpress/data';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow, RangeControl, ToolbarGroup, ToolbarButton, Dashicon, ToggleControl, TabPanel, __experimentalUnitControl as UnitControl, SelectControl } from '@wordpress/components';
 
-import { Label, ColorControl, Device, ItemsPanel, HelpPanel, Typography, BBlocksAds, Notice } from '../../../../../bpl-tools/Components';
+import { Label, ColorControl, Device, ItemsPanel, HelpPanel, Typography, Notice } from '../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../bpl-tools/Components/Deprecated';
 // Each upsell component from its own file: the ProControls index would also bundle the styles of every Pro control
-import PremiumBadge from '../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
-import PremiumPanel from '../../../../../bpl-tools/ProControls/PremiumPanel';
 import { pxUnit, perUnit, emUnit, vhUnit } from '../../../../../bpl-tools/utils/options';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
-import { pluginSlug, pricingUrl } from '../../../utils/data';
+import { pluginSlug } from '../../../utils/data';
 import { effects, tabs } from '../../../utils/options';
 import ItemSettings from './ItemSettings';
 
@@ -73,7 +71,6 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 	return <>
 		<InspectorControls>
 			<div className='bPlInspectorInfo'>
-				<BBlocksAds />
 			</div>
 
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={tabs}>{tab => <>
@@ -127,11 +124,6 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 					</PanelBody>
 
 
-					<PanelBody title={<>{__('Free Mode', 'content-slider-block')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Free Mode', 'content-slider-block')} description={__('Unlock Free Mode, smooth scrolling, and sticky slide settings with Premium version.', 'content-slider-block')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
 					<PanelBody title={__('Effects', 'content-slider-block')} {...panelBodyIF}>
 						<PanelRow>
 							<Label className=''>{__('Effect:', 'content-slider-block')}</Label>
@@ -151,16 +143,6 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<br />
 						<small>{__('Some settings may change when effect is changed.', 'content-slider-block')}</small>
 						<Notice status='premium' isIcon={true}>{__('Unlock Cube, Creative, Coverflow, Flip, and Cards transition effects with Premium version.', 'content-slider-block')}</Notice>
-					</PanelBody>
-
-
-					<PanelBody title={<>{__('Keyboard Control', 'content-slider-block')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Keyboard Control', 'content-slider-block')} description={__('Unlock Keyboard control to navigate slides using keyboard keys with Premium version.', 'content-slider-block')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
-					<PanelBody title={<>{__('Mousewheel', 'content-slider-block')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Mousewheel', 'content-slider-block')} description={__('Unlock Mousewheel scroll control to slide through content on scroll with Premium version.', 'content-slider-block')} pricingUrl={pricingUrl} />
 					</PanelBody>
 
 
@@ -188,11 +170,6 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 
 
 				{'style' === tab.name && <>
-					<PanelBody title={<>{__('Slider', 'content-slider-block')}<PremiumBadge /></>} className='bPlPanelBody' initialOpen={false}>
-						<PremiumPanel title={__('Slider', 'content-slider-block')} description={__('Unlock Slider background and padding styling options with Premium version.', 'content-slider-block')} pricingUrl={pricingUrl} />
-					</PanelBody>
-
-
 					{isPage || isPrevNext ? <PanelBody title={__('Options', 'content-slider-block')} {...panelBodyIF}>
 						{isPage && <>
 							<ColorControl label={__('Pagination Bullets Color:', 'content-slider-block')} value={pageColor} onChange={val => setAttributes({ pageColor: val })} defaultColor='#fff' />

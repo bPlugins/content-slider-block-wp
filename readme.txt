@@ -38,12 +38,11 @@ The Content Slider Block also puts you in control of content positioning, giving
 
 And with responsive design options, your sliders will look stunning on any device, ensuring a seamless user experience across desktops, tablets, and mobile devices.
 
-But what truly sets the Content Slider Block apart are its advanced features. You can create truly captivating sliders that leave a lasting impression on your audience with
-- options for autoplay settings
-- transition effects
-- and additional effects like cube and coverflow.
+But what truly sets the Content Slider Block apart are its slider options. You can create captivating sliders that leave a lasting impression on your audience with
+- autoplay, loop, touch move and speed options
+- Slide and Fade transition effects
 
-With Pro features like advanced border styles, device-specific controls, and shortcode integration, the possibilities are endless. Whether you're a blogger, marketer, or business owner, the Content Slider Block empowers you to tell your story in a way that resonates with your audience.
+Content Slider Block Pro adds the Creative, Cube, Coverflow, Flip and Cards effects, advanced autoplay options, slide borders, device-specific controls and shortcode integration, so the possibilities are endless. Whether you're a blogger, marketer, or business owner, the Content Slider Block empowers you to tell your story in a way that resonates with your audience.
 
 
 ### Content Slider Block Features
@@ -134,11 +133,6 @@ With Pro features like advanced border styles, device-specific controls, and sho
 #### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 
-### Check out the Parent Plugin of this plugin-
-
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
-
-
 ### Check out our other WordPress Plugins-
 
 [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
@@ -212,17 +206,26 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Security:** The create-page shortcut checks the user's permissions, and admin links and scripts are escaped.
 * **Improvement:** All settings are stored in one option, csbOptions; older options move into it automatically.
 * **Improvement:** The free plugin stays paused while Pro is active and never deactivates either plugin.
-* **Improvement:** Admin dashboard and plugin page links updated.
 * **Fix:** Deleting the plugin removes its settings only when Delete data on uninstall is on.
 * **Fix:** The block's stylesheet no longer sets a global body style on the front end.
 * **Fix:** Asset versions no longer change on every page load when WP_DEBUG is on.
 * **Fix:** The usage-tracking opt-in text uses the plugin's text domain, and the plugin header licence matches the readme.
-* **Update:** Swiper 14.5.0 (navigation arrows are now SVG icons).
+* **Security:** Swiper 14.5.0 replaces Swiper 11, which has a critical prototype-pollution advisory (CVE-2026-27212); navigation arrows are now SVG icons.
 * **Update:** Tested up to WordPress 7.2.
 * **Removed:** Pro transition effects (Creative, Cube, Coverflow, Flip, Cards) are no longer in the free plugin; sliders saved with one fall back to Slide.
 * **Removed:** Unused Pro control styles and the Pro-only admin script.
 * **Removed:** The Black Friday sale page, dashboard banner and Plugins-screen sale link.
 * **Readme:** External services lists every service the plugin can contact, and Source Code explains how to build the plugin.
+* **Fix:** Slider arrows and pagination keep their styles in older browsers; Swiper's nested CSS is flattened at build time.
+* **Fix:** The plugin's styles no longer change Dashicons or block previews outside the slider.
+* **Improvement:** The slider no longer loads the unused wp-util (front end) and wp-api (editor) scripts.
+* **Removed:** The B Blocks promotion in the block settings and the readme.
+* **Removed:** The placeholder Pro panels (Free Mode, Keyboard Control, Mousewheel, Slider style) and Pro badges in the block settings.
+* **Readme:** Third-Party Libraries lists React Router, Immer and dnd-kit, and the Description names only the free Slide and Fade effects.
+
+= 3.2.4 - 02 Dec 2026 =
+* **Improvement:** Admin dashboard and plugin page links updated.
+* **Improvement:** Fix minor issues.
 
 = 3.2.3 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.
@@ -393,6 +396,24 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** https://github.com/nolimits4web/swiper
 * **License:** MIT – [https://github.com/nolimits4web/swiper/blob/master/LICENSE](https://github.com/nolimits4web/swiper/blob/master/LICENSE)
 * **Purpose:** Touch slider that powers the slider on the front end and in the editor.
+
+= React Router =
+* **Version:** react-router-dom 7.18.7
+* **GitHub:** https://github.com/remix-run/react-router
+* **License:** MIT – [https://github.com/remix-run/react-router/blob/main/LICENSE.md](https://github.com/remix-run/react-router/blob/main/LICENSE.md)
+* **Purpose:** Routes between the tabs of the plugin's admin dashboard.
+
+= Immer =
+* **Version:** 11.2.14
+* **GitHub:** https://github.com/immerjs/immer
+* **License:** MIT – [https://github.com/immerjs/immer/blob/main/LICENSE](https://github.com/immerjs/immer/blob/main/LICENSE)
+* **Purpose:** Immutable updates of the slide settings in the block editor.
+
+= dnd-kit =
+* **Version:** @dnd-kit/core 6.3.1, @dnd-kit/sortable 10.0.0, @dnd-kit/utilities 3.2.2
+* **GitHub:** https://github.com/clauderic/dnd-kit
+* **License:** MIT – [https://github.com/clauderic/dnd-kit/blob/master/LICENSE](https://github.com/clauderic/dnd-kit/blob/master/LICENSE)
+* **Purpose:** Drag-and-drop list of slides in the block editor (through bpl-tools).
 
 = Freemius Lite SDK =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)

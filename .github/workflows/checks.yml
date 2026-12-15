@@ -13,7 +13,7 @@ name: Checks
 #   lint          php -l on every PHP file, on every PHP version from readme.txt "Requires PHP" to 8.5
 #   lint          phpcs.xml.dist: WordPress coding standards + PHPCompatibilityWP (from Requires PHP)
 #   lint          escaping + i18n in EVERY shipped PHP file (vendor/ too), phpcs:ignore not honoured
-#   lint          Version: header = APB_VERSION define = readme Stable tag
+#   lint          Version: header = CSB_VERSION define = readme Stable tag
 #   plugin-check  WordPress.org's official Plugin Check, strict: experimental checks, low-severity
 #                 errors and warnings included, and any warning fails (free builds)
 #   wpcli         WP-CLI smoke: install WP, activate, fire hooks, render the posts block,
