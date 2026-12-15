@@ -1559,10 +1559,6 @@ msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
 #: build/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
 msgid "Dashed"
 msgstr ""
 
@@ -1869,16 +1865,6 @@ msgid ""
 msgstr ""
 
 #: build/index.js:1
-msgid "Free Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Unlock Free Mode, smooth scrolling, and sticky slide settings with Premium "
-"version."
-msgstr ""
-
-#: build/index.js:1
 msgid "Effects"
 msgstr ""
 
@@ -1897,26 +1883,6 @@ msgstr ""
 #: build/index.js:1
 msgid ""
 "Unlock Cube, Creative, Coverflow, Flip, and Cards transition effects with "
-"Premium version."
-msgstr ""
-
-#: build/index.js:1
-msgid "Keyboard Control"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Unlock Keyboard control to navigate slides using keyboard keys with Premium "
-"version."
-msgstr ""
-
-#: build/index.js:1
-msgid "Mousewheel"
-msgstr ""
-
-#: build/index.js:1
-msgid ""
-"Unlock Mousewheel scroll control to slide through content on scroll with "
 "Premium version."
 msgstr ""
 
@@ -1954,14 +1920,6 @@ msgstr ""
 msgid ""
 "Unlock device-specific visibility controls (Show on Tablet/Mobile) for "
 "Navigation with Premium version."
-msgstr ""
-
-#: build/index.js:1
-msgid "Slider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Unlock Slider background and padding styling options with Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -2117,14 +2075,14 @@ msgid "Slide Through Text or Media Content"
 msgstr ""
 
 #: build/index.js:1
-msgid "View More Changelogs"
-msgstr ""
-
-#: build/index.js:1
 msgid ""
 "Professionally showcase your carousel slider with the Content Slider Block "
 "plugin. This plugin adds a new block in the Block Editor by which you can "
 "create a professional-looking content slider!"
+msgstr ""
+
+#: build/index.js:1
+msgid "View More Changelogs"
 msgstr ""
 
 #: build/index.js:1
@@ -2201,6 +2159,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slider"
 msgstr ""
 
 #: build/index.js:1

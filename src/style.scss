@@ -1,10 +1,9 @@
-// Dashicon
-.dashicons {
-	font-family: dashicons !important;
-}
-
 // Content Slider Block
 .wp-block-csb-content-slider-block {
+	.dashicons {
+		font-family: dashicons !important;
+	}
+
 	overflow: hidden;
 
 	* {

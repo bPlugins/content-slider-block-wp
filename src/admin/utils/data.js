@@ -91,17 +91,30 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Security:</strong> The create-page shortcut checks the user\'s permissions, and admin links and scripts are escaped.',
 				'<strong>Improvement:</strong> All settings are stored in one option, csbOptions; older options move into it automatically.',
 				'<strong>Improvement:</strong> The free plugin stays paused while Pro is active and never deactivates either plugin.',
-				'<strong>Improvement:</strong> Admin dashboard and plugin page links updated.',
 				'<strong>Fix:</strong> Deleting the plugin removes its settings only when Delete data on uninstall is on.',
 				'<strong>Fix:</strong> The block\'s stylesheet no longer sets a global body style on the front end.',
 				'<strong>Fix:</strong> Asset versions no longer change on every page load when WP_DEBUG is on.',
 				'<strong>Fix:</strong> The usage-tracking opt-in text uses the plugin\'s text domain, and the plugin header licence matches the readme.',
-				'<strong>Update:</strong> Swiper 14.5.0 (navigation arrows are now SVG icons).',
+				'<strong>Security:</strong> Swiper 14.5.0 replaces Swiper 11, which has a critical prototype-pollution advisory (CVE-2026-27212); navigation arrows are now SVG icons.',
 				'<strong>Update:</strong> Tested up to WordPress 7.2.',
 				'<strong>Removed:</strong> Pro transition effects (Creative, Cube, Coverflow, Flip, Cards) are no longer in the free plugin; sliders saved with one fall back to Slide.',
 				'<strong>Removed:</strong> Unused Pro control styles and the Pro-only admin script.',
 				'<strong>Removed:</strong> The Black Friday sale page, dashboard banner and Plugins-screen sale link.',
-				'<strong>Readme:</strong> External services lists every service the plugin can contact, and Source Code explains how to build the plugin.'
+				'<strong>Readme:</strong> External services lists every service the plugin can contact, and Source Code explains how to build the plugin.',
+				'<strong>Fix:</strong> Slider arrows and pagination keep their styles in older browsers; Swiper\'s nested CSS is flattened at build time.',
+				'<strong>Fix:</strong> The plugin\'s styles no longer change Dashicons or block previews outside the slider.',
+				'<strong>Improvement:</strong> The slider no longer loads the unused wp-util (front end) and wp-api (editor) scripts.',
+				'<strong>Removed:</strong> The B Blocks promotion in the block settings and the readme.',
+				'<strong>Removed:</strong> The placeholder Pro panels (Free Mode, Keyboard Control, Mousewheel, Slider style) and Pro badges in the block settings.',
+				'<strong>Readme:</strong> Third-Party Libraries lists React Router, Immer and dnd-kit, and the Description names only the free Slide and Fade effects.'
+			]
+		},
+		{
+			version: '3.2.4 - 02 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Improvement:</strong> Admin dashboard and plugin page links updated.',
+				'<strong>Improvement:</strong> Fix minor issues.'
 			]
 		},
 		{

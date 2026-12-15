@@ -320,14 +320,12 @@
 	"editorScript": [
 		"file:./index.js",
 		"jquery",
-		"jquery-ui-draggable",
-		"wp-api"
+		"jquery-ui-draggable"
 	],
 	"editorStyle": "file:./index.css",
 	"style": "file:./view.css",
 	"render": "file:./render.php",
 	"viewScript": [
-		"file:./view.js",
-		"wp-util"
+		"file:./view.js"
 	]
 }
