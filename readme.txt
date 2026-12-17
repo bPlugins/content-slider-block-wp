@@ -205,7 +205,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Privacy:** Pricing, Feature Comparison and the dashboard images are bundled with the plugin; the dashboard no longer contacts bplugins.com or WordPress.org.
 * **Security:** The create-page shortcut checks the user's permissions, and admin links and scripts are escaped.
 * **Improvement:** All settings are stored in one option, csbOptions; older options move into it automatically.
-* **Improvement:** The free plugin stays paused while Pro is active and never deactivates either plugin.
+* **Improvement:** The free plugin stays idle, without a notice, while Pro is active, and never deactivates either plugin.
+* **Fix:** Activating Content Slider Block Pro never deactivates the free plugin, even when another plugin loads the full Freemius SDK.
 * **Fix:** Deleting the plugin removes its settings only when Delete data on uninstall is on.
 * **Fix:** The block's stylesheet no longer sets a global body style on the front end.
 * **Fix:** Asset versions no longer change on every page load when WP_DEBUG is on.

@@ -40,18 +40,8 @@ $csb_pro_is_active = static function () {
 	return false;
 };
 
-if ( function_exists( 'csb_fs' ) || $csb_pro_is_active() ) {
-	add_action( 'admin_notices', static function () {
-		global $pagenow;
-		if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		printf(
-			'<div class="notice notice-info"><p>%s</p></div>',
-			esc_html__( 'Content Slider Block Pro is active, so the free Content Slider Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'content-slider-block' )
-		);
-	} );
-}else{
+// While Pro is active it provides the block and its settings, so this plugin loads nothing and shows no notice.
+if ( ! function_exists( 'csb_fs' ) && ! $csb_pro_is_active() ) {
 	// Constant
 	define( 'CSB_VERSION', '3.3.0' );
 	define( 'CSB_DIR_URL', plugin_dir_url( __FILE__ ) );
