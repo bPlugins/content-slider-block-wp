@@ -201,15 +201,15 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = 3.3.0 - 19 Dec 2026 =
 * **New:** Settings page with Load Google Fonts and Delete data on uninstall, both off by default.
-* **Security:** Swiper 14.5.0 replaces Swiper 11 (CVE-2026-27212), and the create-page and admin links are hardened.
-* **Improvement:** All settings are kept in one option; older settings move over automatically.
-* **Improvement:** The dashboard uses bundled images and plan data, so it loads nothing from other sites.
-* **Improvement:** Content Slider Block and Content Slider Block Pro can stay active together; the free plugin stays idle while Pro is active.
-* **Improvement:** The free plugin has the Slide and Fade effects; Creative, Cube, Coverflow, Flip and Cards are in Pro.
-* **Improvement:** Removed the Pro placeholder panels, the Black Friday sale page and banner, and the B Blocks promotion.
-* **Fix:** Arrows and pagination keep their styles in older browsers, and the block no longer adds global styles.
-* **Fix:** Deleting the plugin removes its data only when Delete data on uninstall is on.
-* **Update:** Tested up to WordPress 7.2, and Freemius Lite SDK 2.3.2.
+* **Security:** Updated Swiper to 14.5.0 (CVE-2026-27212).
+* **Security:** Hardened the admin and create-page links.
+* **Improvement:** All settings live in one option and move over automatically.
+* **Improvement:** The dashboard loads nothing from other sites.
+* **Improvement:** The free and Pro plugins can stay active together.
+* **Improvement:** Removed the Pro placeholder panels, sale banner and B Blocks promotion.
+* **Fix:** Arrows and pagination keep their styles in older browsers.
+* **Fix:** Uninstall deletes data only when that setting is on.
+* **Update:** Tested up to WordPress 7.2 and Freemius Lite SDK 2.3.2.
 
 = 3.2.4 - 02 Dec 2026 =
 * **Improvement:** Admin dashboard and plugin page links updated.
