@@ -86,15 +86,15 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'update',
 			list: [
 				'<strong>New:</strong> Settings page with Load Google Fonts and Delete data on uninstall, both off by default.',
-				'<strong>Security:</strong> Swiper 14.5.0 replaces Swiper 11 (CVE-2026-27212), and the create-page and admin links are hardened.',
-				'<strong>Improvement:</strong> All settings are kept in one option; older settings move over automatically.',
-				'<strong>Improvement:</strong> The dashboard uses bundled images and plan data, so it loads nothing from other sites.',
-				'<strong>Improvement:</strong> Content Slider Block and Content Slider Block Pro can stay active together; the free plugin stays idle while Pro is active.',
-				'<strong>Improvement:</strong> The free plugin has the Slide and Fade effects; Creative, Cube, Coverflow, Flip and Cards are in Pro.',
-				'<strong>Improvement:</strong> Removed the Pro placeholder panels, the Black Friday sale page and banner, and the B Blocks promotion.',
-				'<strong>Fix:</strong> Arrows and pagination keep their styles in older browsers, and the block no longer adds global styles.',
-				'<strong>Fix:</strong> Deleting the plugin removes its data only when Delete data on uninstall is on.',
-				'<strong>Update:</strong> Tested up to WordPress 7.2, and Freemius Lite SDK 2.3.2.'
+				'<strong>Security:</strong> Updated Swiper to 14.5.0 (CVE-2026-27212).',
+				'<strong>Security:</strong> Hardened the admin and create-page links.',
+				'<strong>Improvement:</strong> All settings live in one option and move over automatically.',
+				'<strong>Improvement:</strong> The dashboard loads nothing from other sites.',
+				'<strong>Improvement:</strong> The free and Pro plugins can stay active together.',
+				'<strong>Improvement:</strong> Removed the Pro placeholder panels, sale banner and B Blocks promotion.',
+				'<strong>Fix:</strong> Arrows and pagination keep their styles in older browsers.',
+				'<strong>Fix:</strong> Uninstall deletes data only when that setting is on.',
+				'<strong>Update:</strong> Tested up to WordPress 7.2 and Freemius Lite SDK 2.3.2.'
 			]
 		},
 		{
