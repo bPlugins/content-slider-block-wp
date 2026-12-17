@@ -82,32 +82,19 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '3.3.0 - 14 Dec 2026',
+			version: '3.3.0 - 19 Dec 2026',
 			type: 'update',
 			list: [
-				'<strong>New:</strong> Settings page (Tools > Content Slider > Settings) with Load Google Fonts and Delete data on uninstall.',
-				'<strong>Privacy:</strong> Google Fonts are off by default; nothing loads from Google until an administrator turns them on.',
-				'<strong>Privacy:</strong> Pricing, Feature Comparison and the dashboard images are bundled with the plugin; the dashboard no longer contacts bplugins.com or WordPress.org.',
-				'<strong>Security:</strong> The create-page shortcut checks the user\'s permissions, and admin links and scripts are escaped.',
-				'<strong>Improvement:</strong> All settings are stored in one option, csbOptions; older options move into it automatically.',
-				'<strong>Improvement:</strong> The free plugin stays idle, without a notice, while Pro is active, and never deactivates either plugin.',
-				'<strong>Fix:</strong> Activating Content Slider Block Pro never deactivates the free plugin, even when another plugin loads the full Freemius SDK.',
-				'<strong>Fix:</strong> Deleting the plugin removes its settings only when Delete data on uninstall is on.',
-				'<strong>Fix:</strong> The block\'s stylesheet no longer sets a global body style on the front end.',
-				'<strong>Fix:</strong> Asset versions no longer change on every page load when WP_DEBUG is on.',
-				'<strong>Fix:</strong> The usage-tracking opt-in text uses the plugin\'s text domain, and the plugin header licence matches the readme.',
-				'<strong>Security:</strong> Swiper 14.5.0 replaces Swiper 11, which has a critical prototype-pollution advisory (CVE-2026-27212); navigation arrows are now SVG icons.',
-				'<strong>Update:</strong> Tested up to WordPress 7.2.',
-				'<strong>Removed:</strong> Pro transition effects (Creative, Cube, Coverflow, Flip, Cards) are no longer in the free plugin; sliders saved with one fall back to Slide.',
-				'<strong>Removed:</strong> Unused Pro control styles and the Pro-only admin script.',
-				'<strong>Removed:</strong> The Black Friday sale page, dashboard banner and Plugins-screen sale link.',
-				'<strong>Readme:</strong> External services lists every service the plugin can contact, and Source Code explains how to build the plugin.',
-				'<strong>Fix:</strong> Slider arrows and pagination keep their styles in older browsers; Swiper\'s nested CSS is flattened at build time.',
-				'<strong>Fix:</strong> The plugin\'s styles no longer change Dashicons or block previews outside the slider.',
-				'<strong>Improvement:</strong> The slider no longer loads the unused wp-util (front end) and wp-api (editor) scripts.',
-				'<strong>Removed:</strong> The B Blocks promotion in the block settings and the readme.',
-				'<strong>Removed:</strong> The placeholder Pro panels (Free Mode, Keyboard Control, Mousewheel, Slider style) and Pro badges in the block settings.',
-				'<strong>Readme:</strong> Third-Party Libraries lists React Router, Immer and dnd-kit, and the Description names only the free Slide and Fade effects.'
+				'<strong>New:</strong> Settings page with Load Google Fonts and Delete data on uninstall, both off by default.',
+				'<strong>Security:</strong> Swiper 14.5.0 replaces Swiper 11 (CVE-2026-27212), and the create-page and admin links are hardened.',
+				'<strong>Improvement:</strong> All settings are kept in one option; older settings move over automatically.',
+				'<strong>Improvement:</strong> The dashboard uses bundled images and plan data, so it loads nothing from other sites.',
+				'<strong>Improvement:</strong> Content Slider Block and Content Slider Block Pro can stay active together; the free plugin stays idle while Pro is active.',
+				'<strong>Improvement:</strong> The free plugin has the Slide and Fade effects; Creative, Cube, Coverflow, Flip and Cards are in Pro.',
+				'<strong>Improvement:</strong> Removed the Pro placeholder panels, the Black Friday sale page and banner, and the B Blocks promotion.',
+				'<strong>Fix:</strong> Arrows and pagination keep their styles in older browsers, and the block no longer adds global styles.',
+				'<strong>Fix:</strong> Deleting the plugin removes its data only when Delete data on uninstall is on.',
+				'<strong>Update:</strong> Tested up to WordPress 7.2, and Freemius Lite SDK 2.3.2.'
 			]
 		},
 		{
@@ -129,23 +116,23 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '3.2.2 - 26 Oct 2026',
 			type: 'security',
 			list: [
-				'Security: Fixed a stored XSS through the slide button link and style settings, reported by Patchstack',
-				'Security: Slider attributes are now sanitized on the server before they reach the page'
+				'<strong>Security:</strong> Fixed a stored XSS through the slide button link and style settings, reported by Patchstack',
+				'<strong>Security:</strong> Slider attributes are now sanitized on the server before they reach the page'
 			]
 		},
 		{
 			version: '3.2.1 - 11 Jun 2026',
 			type: 'update',
 			list: [
-				'Update: SDK',
-				'Update: Performance Improvement'
+				'<strong>Update:</strong> SDK',
+				'<strong>Update:</strong> Performance Improvement'
 			]
 		},
 		{
 			version: '3.2.0 - 04 Mar 2026',
 			type: 'update',
 			list: [
-				'Update: Admin Dashboard - Improved UI with better navigation and clearer feature organization.'
+				'<strong>Update:</strong> Admin Dashboard - Improved UI with better navigation and clearer feature organization.'
 			]
 		},
 		{
