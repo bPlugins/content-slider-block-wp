@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T03:21:17+00:00\n"
+"POT-Creation-Date: 2026-12-17T10:18:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: content-slider-block\n"
@@ -2391,7 +2391,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:177
+#: plugin.php:167
 msgid "Content Slider Block"
 msgstr ""
 
@@ -2444,11 +2444,7 @@ msgstr ""
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
-#: plugin.php:51
-msgid "Content Slider Block Pro is active, so the free Content Slider Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin."
-msgstr ""
-
-#: plugin.php:142
+#: plugin.php:132
 msgid "Help & Demos"
 msgstr ""
 
