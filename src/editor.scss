@@ -15,6 +15,16 @@
 			.slideBtn {
 				cursor: move;
 			}
+
+			// Up to 768px the content is in normal flow and can't be dragged
+			@media screen and (max-width: 768px) {
+
+				.slideTitle,
+				.slideDesc,
+				.slideBtn {
+					cursor: auto;
+				}
+			}
 		}
 	}
 }

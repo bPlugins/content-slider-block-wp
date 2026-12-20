@@ -3,37 +3,12 @@ import { primaryColor, secondaryColor } from '../../../../bpl-tools/utils/data';
 import { getBackgroundCSS, getBorderCSS, getColorsCSS, getSpaceCSS, getTypoCSS } from '../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
+import { childClasses, getChildPositions, isCustomLayout, visibleChildren } from '../../utils/functions';
 
 const aligns = ['left', 'center', 'right', 'justify'];
 
-const toNumber = value => {
-	const number = parseFloat(value);
-	return Number.isFinite(number) ? number : undefined;
-}
-
-const defaultChildPositions = [
-	{
-		top: 36,
-		right: 44.71,
-		bottom: 44.5,
-		left: 44.71
-	},
-	{
-		top: 47.5,
-		right: 34.67,
-		bottom: 52.5,
-		left: 34.67
-	},
-	{
-		top: 55.5,
-		right: 44.54,
-		bottom: 67,
-		left: 44.54
-	}
-];
-
 const Style = ({ attributes, id }) => {
-	const { slides = [], sliderWidth, sliderHeight, pageColor, pageWidth, pageHeight, pageBorder, prevNextColor, sliderAlign, isTitle, titleTypo, isDesc, descTypo, isBtn, btnTypo, btnPadding, btnBorder } = attributes;
+	const { slides = [], sliderWidth, sliderHeight, pageColor, pageWidth, pageHeight, pageBorder, prevNextColor, sliderAlign, titleTypo, descTypo, btnTypo, btnPadding, btnBorder } = attributes;
 
 	const css = sanitizeCSSValue;
 	const align = aligns.includes(sliderAlign) ? sliderAlign : 'center';
@@ -94,22 +69,30 @@ const Style = ({ attributes, id }) => {
 		}
 
 		${slides.map((item, index) => {
-			const { background, childPositions = defaultChildPositions, title, titleColor, description, descColor, btnText, btnColors, btnHovColors } = item;
-
-			const totalChild = (isTitle && title ? 1 : 0) + (isDesc && description ? 1 : 0) + (isBtn && btnText ? 1 : 0);
+			const { background, titleColor, descColor, btnColors, btnHovColors } = item;
 
 			const slideSl = `${mainSl} .swiper-wrapper .slide-${index}`;
 			const contentSl = `${slideSl} .slideContent`;
 
-			let childElPositionCSS = '';
-			for (let i = 0; i < totalChild; i++) {
-				const [top, right, bottom, left] = ['top', 'right', 'bottom', 'left'].map(side => toNumber(childPositions[i]?.[side]));
+			// Dragged content: each shown element by its own position, so hiding one doesn't move the others.
+			// Otherwise the elements stack (style.scss), aligned by the slide's position class.
+			const childPositions = getChildPositions(item, attributes);
+			const childElPositionCSS = !isCustomLayout(item) ? '' : visibleChildren(item, attributes).map(el => {
+				const { top, right, bottom, left } = childPositions[el];
+
+				const childSl = `${contentSl} > .${childClasses[el]}`;
+
+				// Equal left and right offsets mean the middle (a stacked element in the middle when the drag began).
+				// They were measured with the element's width in the editor, so 50% and translateX keep it in the
+				// middle at any slider width. Up to 768px the content is in normal flow: no shift there.
+				const isCentered = Math.abs(left - right) < 0.01;
 
 				const posV = top > bottom ? `bottom: ${bottom}%;` : `top: ${top}%;`;
-				const posH = left > right ? `right: ${right}%;` : `left: ${left}%;`;
+				const posH = isCentered ? 'left: 50%;' : left > right ? `right: ${right}%;` : `left: ${left}%;`;
+				const centerCSS = isCentered ? `@media screen and (min-width: 769px){${childSl}{transform: translateX(-50%); width: max-content; max-width: 88.4%;}}` : '';
 
-				childElPositionCSS += `${contentSl} > *:nth-child(${i + 1}){${posV}${posH}}`;
-			}
+				return `${childSl}{${posV}${posH}}${centerCSS}`;
+			}).join('');
 
 			return `
 				${slideSl}{

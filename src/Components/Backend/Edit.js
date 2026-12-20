@@ -10,6 +10,10 @@ import Settings from './Settings/Settings';
 import Slider from '../Common/Slider';
 import Style from '../Common/Style';
 import { prefix } from '../../utils/data';
+import { childIndex, freeStackedContent, getChildPositions, isCustomLayout, isFreeLayout, measurePosition } from '../../utils/functions';
+
+// Per slide content element: undo for freeStackedContent() and whether a drag started since the mousedown
+const dragStates = new WeakMap();
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected, isEditorSidebarOpened } = props;
@@ -40,45 +44,99 @@ const Edit = props => {
 		setRendered(!rendered);
 	}, [slides, columns, columnGap, isLoop, speed, effect, isPage, isPageClickable, isPageDynamic, isPrevNext, isTitle, isDesc, isBtn, isEditorSidebarOpened]);
 
-	const updateSlide = (index, type, val, cI = false, cT = false) => {
-		const newSlides = produce(slides, draft => {
-			if (false !== cI && cT) {
-				draft[index][type][cI][cT] = val;
-			} else if (false !== cI && false === cT) {
-				draft[index][type][cI] = val;
-			} else {
-				draft[index][type] = val;
-			}
-		})
-		setAttributes({ slides: newSlides });
-		setActiveIndex(index);
-	}
-
 	$(document).ready(function () {
 		const doc = document.querySelector('iframe[name="editor-canvas"]')?.contentDocument || document;
 
-		slides?.length && slides.map((_, index) => {
+		slides?.length && slides.map((slide, index) => {
 			const contentEl = doc.querySelector(`#${id} .${prefix} .slide-${index}:not(.swiper-slide-duplicate) .slideContent`);
-			const contentChildEls = contentEl?.children || [];
+			if (!contentEl) return;
 
-			for (let i = 0; i < contentChildEls?.length; i++) {
+			// Stacked content (alignment matrix): each element is placed where it is before a drag can start, so the others stay put
+			if (!isCustomLayout(slide) && !dragStates.has(contentEl)) {
+				const state = { restore: null, isDragging: false };
+				dragStates.set(contentEl, state);
+
+				contentEl.addEventListener('mousedown', event => {
+					const win = contentEl.ownerDocument.defaultView;
+					// Up to 768px wide the content is in normal flow and isn't dragged
+					if (0 !== event.button || win.matchMedia('(max-width: 768px)').matches) return;
+					if (-1 === childIndex(event.target?.closest?.('.slideContent > *'))) return;
+
+					state.restore = freeStackedContent(contentEl);
+					state.isDragging = false;
+
+					// A click without a drag: back to the stack
+					contentEl.ownerDocument.addEventListener('mouseup', () => {
+						!state.isDragging && state.restore?.();
+						state.restore = null;
+					}, { once: true });
+				}, true);
+			}
+
+			const contentChildEls = contentEl.children || [];
+
+			for (let i = 0; i < contentChildEls.length; i++) {
 				$(contentChildEls[i]).draggable({
 					containment: 'parent',
-					cursor: 'dragging',
+					cursor: 'move',
+
+					start() {
+						// Up to 768px wide (tablet and mobile previews) the content is in normal flow: there is nothing to drag
+						if (!isFreeLayout(this)) return false;
+
+						const state = dragStates.get(contentEl);
+						if (state) {
+							state.isDragging = true;
+						}
+
+						// jQuery UI places the element by its visible box: a centred one would move by its translateX(-50%) shift.
+						// The button's transition would make it trail the pointer.
+						Object.assign(this.style, { transform: 'none', transition: 'none' });
+					},
 
 					stop(event, ui) {
-						const { top: topP, left: leftP } = ui.position;
-						const { clientWidth, clientHeight } = event.target || {};
-						const { clientWidth: parentWidth, clientHeight: parentHeight } = event.target?.parentElement || {};
+						const el = this;
+						const child = childIndex(el);
+						const { clientWidth: parentWidth, clientHeight: parentHeight } = el.parentElement || {};
+						if (-1 === child || !parentWidth || !parentHeight) return;
 
-						const top = (topP / parentHeight) * 100;
-						const left = (leftP / parentWidth) * 100;
+						// Saved per element (title, description, button), so hiding one doesn't move the others
+						const childPositions = getChildPositions(slides[index], attributes);
 
-						// Adjust calculation for the right and bottom positions
-						const right = ((parentWidth - (leftP + clientWidth)) / parentWidth) * 100;
-						const bottom = ((parentHeight - (topP + clientHeight)) / parentHeight) * 100;
+						// From stacked content every element keeps the place it has now; in the middle ones stay centred
+						if (!isCustomLayout(slides[index])) {
+							const [, horizontal] = (slides[index].position || 'center center').split(' ');
 
-						updateSlide(index, 'childPositions', { top, right, bottom, left }, i);
+							[...el.parentElement.children].forEach(sibling => {
+								const siblingIndex = childIndex(sibling);
+								if (-1 === siblingIndex || sibling === el) return;
+
+								const position = measurePosition(sibling);
+								if ('center' === horizontal) {
+									position.left = position.right = (position.left + position.right) / 2;
+								}
+								childPositions[siblingIndex] = position;
+							});
+						}
+
+						// Where it was dropped, in % of the slide content
+						const { top, left } = ui.position;
+						childPositions[child] = {
+							top: top / parentHeight * 100,
+							right: (parentWidth - left - el.offsetWidth) / parentWidth * 100,
+							bottom: (parentHeight - top - el.offsetHeight) / parentHeight * 100,
+							left: left / parentWidth * 100
+						};
+
+						setAttributes({
+							slides: produce(slides, draft => {
+								draft[index].childPositions = childPositions;
+								draft[index].elementPositions = true;
+								// The matrix shows no position until one is clicked
+								draft[index].customPosition = true;
+							})
+						});
+						setActiveIndex(index);
 					}
 				});
 			}

@@ -4,6 +4,7 @@ import { Autoplay, Navigation, Pagination, EffectFade } from 'swiper/modules';
 import { sanitizeHTML, sanitizeURL } from '../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../utils/data';
+import { isCustomLayout } from '../../utils/functions';
 
 // Transition effects of this version. A block saved with another effect shows the slide effect
 const effects = ['slide', 'fade'];
@@ -43,7 +44,7 @@ const Slider = ({ attributes, initialSlide = 0, isBackend = false }) => {
 			const { position, title, description, btnText, btnLink } = slide;
 
 			return <SwiperSlide key={index} className={`slide-${index}`}>
-				<div className={`slideContent ${position?.split(' ')?.join('-') || 'center-center'}`}>
+				<div className={`slideContent ${position?.split(' ')?.join('-') || 'center-center'}${isCustomLayout(slide) ? ' customLayout' : ''}`}>
 					{isTitle && title && <h2 className='slideTitle' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
 
 					{isDesc && description && <p className='slideDesc' dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} />}

@@ -1,16 +1,16 @@
 import { __ } from '@wordpress/i18n';
-import { PanelRow, TextControl, TextareaControl, __experimentalAlignmentMatrixControl as AlignmentMatrixControl } from '@wordpress/components';
+import { PanelRow, TextControl, TextareaControl } from '@wordpress/components';
 import { produce } from 'immer';
 
 import { Label, Background, ColorControl, ColorsControl, Notice } from '../../../../../bpl-tools/Components';
 import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/data';
 
-import { getPosByPos } from '../../../utils/functions';
-import { prefix } from '../../../utils/data';
+import { getChildPositions, isCustomLayout } from '../../../utils/functions';
+import PositionMatrix from './PositionMatrix';
 
-const ItemSettings = ({ attributes, setAttributes, clientId, arrKey, index, setActiveIndex = false }) => {
+const ItemSettings = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false }) => {
 	const items = attributes[arrKey];
-	const { background, title, titleColor, description, descColor, btnText, btnLink, btnColors, btnHovColors } = items[index];
+	const { background, position, title, titleColor, description, descColor, btnText, btnLink, btnColors, btnHovColors } = items[index];
 
 	const updateSlide = (index, property, val) => {
 		const newSlides = produce(attributes[arrKey], draft => {
@@ -28,16 +28,21 @@ const ItemSettings = ({ attributes, setAttributes, clientId, arrKey, index, setA
 
 		<PanelRow>
 			<Label className=''>{__('Content Position', 'content-slider-block')}</Label>
-			<AlignmentMatrixControl onChange={val => {
+			{/* No cell is selected while the content has dragged positions; any click stacks it at that position again */}
+			<PositionMatrix label={__('Content Position', 'content-slider-block')} value={isCustomLayout(items[index]) ? null : (position || 'center center')} onChange={val => {
 				setAttributes({
-					slides: produce(items, draft => {
-						draft[index]['position'] = val;
-						draft[index]['childPositions'] = getPosByPos(`${prefix}-${clientId}`, index, val);
+					[arrKey]: produce(items, draft => {
+						draft[index].position = val;
+						// Kept per element for the next drag
+						draft[index].childPositions = getChildPositions(items[index], attributes);
+						draft[index].elementPositions = true;
+						delete draft[index].customPosition;
 					})
-				})
+				});
+				setActiveIndex && setActiveIndex(index);
 			}} />
 		</PanelRow>
-		<small>{__('You can also change the content position by dragging element.', 'content-slider-block')}</small>
+		<small>{__('You can also drag the title, description and button in the Desktop preview. On tablets and phones the content follows this alignment.', 'content-slider-block')}</small>
 
 		<PanelRow className='mt20'>
 			<Label className=''>{__('Title:', 'content-slider-block')}</Label>

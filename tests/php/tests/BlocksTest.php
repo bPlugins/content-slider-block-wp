@@ -122,4 +122,37 @@ class BlocksTest extends WP_UnitTestCase {
 		$this->assertSame( 'slide', $attributes['effect'], 'An unknown effect falls back to the default' );
 		$this->assertSame( '_blank', $attributes['linkTarget'] );
 	}
+
+	/**
+	 * Slide positions: elementPositions is kept only as a boolean, child offsets only as numbers.
+	 */
+	public function test_slide_positions_are_sanitized() {
+		$attributes = $this->dataAttributes(
+			$this->render(
+				[
+					'slides' => [
+						[
+							'title'            => 'One',
+							'elementPositions' => true,
+							'childPositions'   => [
+								[ 'top' => 11, 'right' => '20.5', 'bottom' => 'x;}', 'left' => 5.8 ],
+								'not an array',
+							],
+						],
+						[
+							'title'            => 'Two',
+							'elementPositions' => '1;}</style>',
+							'customPosition'   => 'yes',
+						],
+					],
+				]
+			)
+		);
+
+		$this->assertTrue( $attributes['slides'][0]['elementPositions'] );
+		$this->assertSame( [ 'top' => 11, 'right' => 20.5, 'left' => 5.8 ], $attributes['slides'][0]['childPositions'][0] );
+		$this->assertSame( [], $attributes['slides'][0]['childPositions'][1] );
+		$this->assertFalse( $attributes['slides'][1]['elementPositions'], 'Anything but true turns the flag off' );
+		$this->assertFalse( $attributes['slides'][1]['customPosition'] );
+	}
 }

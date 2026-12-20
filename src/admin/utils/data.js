@@ -82,7 +82,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '3.3.0 - 19 Dec 2026',
+			version: '3.3.0 - 20 Dec 2026',
 			type: 'update',
 			list: [
 				'<strong>New:</strong> Settings page with Load Google Fonts and Delete data on uninstall, both off by default.',
@@ -92,6 +92,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> The dashboard loads nothing from other sites.',
 				'<strong>Improvement:</strong> The free and Pro plugins can stay active together.',
 				'<strong>Improvement:</strong> Removed the Pro placeholder panels, sale banner and B Blocks promotion.',
+				'<strong>Fix:</strong> Content Position and dragging work again; aligned content stays centred without overlaps.',
 				'<strong>Fix:</strong> Arrows and pagination keep their styles in older browsers.',
 				'<strong>Fix:</strong> Uninstall deletes data only when that setting is on.',
 				'<strong>Update:</strong> Tested up to WordPress 7.2 and Freemius Lite SDK 2.3.2.'

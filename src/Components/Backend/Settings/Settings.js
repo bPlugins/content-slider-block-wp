@@ -12,27 +12,7 @@ import { primaryColor, secondaryColor } from '../../../../../bpl-tools/utils/dat
 import { pluginSlug } from '../../../utils/data';
 import { effects, tabs } from '../../../utils/options';
 import ItemSettings from './ItemSettings';
-
-const defaultChildPositions = [
-	{
-		top: 36,
-		right: 44.71,
-		bottom: 44.5,
-		left: 44.71
-	},
-	{
-		top: 47.5,
-		right: 34.67,
-		bottom: 52.5,
-		left: 34.67
-	},
-	{
-		top: 55.5,
-		right: 44.54,
-		bottom: 67,
-		left: 44.54
-	}
-];
+import { defaultChildPositions } from '../../../utils/functions';
 
 const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveIndex, device }) => {
 	const { slides = [], columns, columnGap, sliderWidth, sliderHeight, isLoop, isTouchMove, speed, isAutoplay, effect, isPage, isPageClickable, isPageDynamic, isPrevNext, pageColor, pageWidth, pageHeight, pageBorder, prevNextColor, sliderAlign, isTitle, titleTypo, isDesc, descTypo, isBtn, linkTarget, btnTypo, btnPadding, btnBorder } = attributes;
@@ -42,6 +22,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 		border: {},
 		position: 'center center',
 		childPositions: defaultChildPositions,
+		elementPositions: true,
 		title: sprintf(/* translators: %d: Slide number. */ __('Slide Title %d', 'content-slider-block'), slides.length + 1),
 		titleColor: '#fff',
 		description: sprintf(/* translators: %d: Slide number. */ __('This content area describes slider %d descriptions/details.', 'content-slider-block'), slides.length + 1),

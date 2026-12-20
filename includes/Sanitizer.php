@@ -86,6 +86,16 @@ if ( !class_exists( 'CSBSanitizer' ) ) {
 				$slide['childPositions'] = is_array( $slide['childPositions'] ) ? array_values( array_map( [ __CLASS__, 'childPosition' ], $slide['childPositions'] ) ) : [];
 			}
 
+			// true: childPositions holds one entry per element (title, description, button) instead of one per shown element
+			if ( array_key_exists( 'elementPositions', $slide ) ) {
+				$slide['elementPositions'] = true === $slide['elementPositions'];
+			}
+
+			// true: the content was dragged since the last alignment matrix click (the editor shows no matrix cell)
+			if ( array_key_exists( 'customPosition', $slide ) ) {
+				$slide['customPosition'] = true === $slide['customPosition'];
+			}
+
 			return $slide;
 		}
 
