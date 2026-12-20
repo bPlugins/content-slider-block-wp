@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T14:37:06+00:00\n"
+"POT-Creation-Date: 2026-12-20T03:45:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: content-slider-block\n"
@@ -1908,7 +1908,7 @@ msgid "Content Position"
 msgstr ""
 
 #: build/index.js:1
-msgid "You can also change the content position by dragging element."
+msgid "You can also drag the title, description and button in the Desktop preview. On tablets and phones the content follows this alignment."
 msgstr ""
 
 #: build/index.js:1
@@ -1964,40 +1964,39 @@ msgid "Unlock border styling options with Premium version."
 msgstr ""
 
 #: build/index.js:1
-msgid "Basic Options"
+msgid "Center left"
 msgstr ""
 
 #: build/index.js:1
-msgid "Enable Loop"
+msgid "Center"
 msgstr ""
 
 #: build/index.js:1
-msgid "Enable Touch Move"
+msgid "Center right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Switch slide with grab in anywhere in slide"
+msgid "Bottom left"
 msgstr ""
 
 #: build/index.js:1
-msgid "Touch Move will not work in backend"
+msgid "Bottom center"
 msgstr ""
 
 #: build/index.js:1
-msgid "Speed (s):"
+msgid "Bottom right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Smaller speed value will be slide faster"
+msgid "Top left"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Autoplay"
+msgid "Top center"
 msgstr ""
 
 #: build/index.js:1
-msgid "Enable Autoplay"
+msgid "Top right"
 msgstr ""
 
 #: build/index.js:1
@@ -2170,6 +2169,43 @@ msgid "Column Gap:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Basic Options"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Loop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Touch Move"
+msgstr ""
+
+#: build/index.js:1
+msgid "Switch slide with grab in anywhere in slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "Touch Move will not work in backend"
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed (s):"
+msgstr ""
+
+#: build/index.js:1
+msgid "Smaller speed value will be slide faster"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Autoplay"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Autoplay"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "When this is on, a font chosen in the Typography settings of a slider (title, description or button) loads from Google Fonts, in the editor and on your site. The browser of each visitor then requests the font from Google, which receives their IP address. When it is off, nothing is requested from Google and the chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
@@ -2221,12 +2257,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "View More Changelogs"
+msgid "Professionally showcase your carousel slider with the Content Slider Block plugin. This plugin adds a new block in the Block Editor by which you can create a professional-looking content slider!"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Professionally showcase your carousel slider with the Content Slider Block plugin. This plugin adds a new block in the Block Editor by which you can create a professional-looking content slider!"
+msgid "View More Changelogs"
 msgstr ""
 
 #: build/index.js:1
@@ -2379,10 +2415,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Style"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center"
 msgstr ""
 
 #: build/index.js:1

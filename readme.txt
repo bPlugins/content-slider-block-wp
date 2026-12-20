@@ -199,7 +199,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 3.3.0 - 19 Dec 2026 =
+= 3.3.0 - 20 Dec 2026 =
 * **New:** Settings page with Load Google Fonts and Delete data on uninstall, both off by default.
 * **Security:** Updated Swiper to 14.5.0 (CVE-2026-27212).
 * **Security:** Hardened the admin and create-page links.
@@ -207,6 +207,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** The dashboard loads nothing from other sites.
 * **Improvement:** The free and Pro plugins can stay active together.
 * **Improvement:** Removed the Pro placeholder panels, sale banner and B Blocks promotion.
+* **Fix:** Content Position and dragging work again; aligned content stays centred without overlaps.
 * **Fix:** Arrows and pagination keep their styles in older browsers.
 * **Fix:** Uninstall deletes data only when that setting is on.
 * **Update:** Tested up to WordPress 7.2 and Freemius Lite SDK 2.3.2.

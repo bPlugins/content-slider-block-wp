@@ -1,4 +1,77 @@
 // Content Slider Block
+
+// The elements stack, aligned by the slide's position class, so a longer text pushes the next one down
+@mixin csbStackedContent {
+	height: auto;
+	padding: 30px 50px;
+
+	&.top-left {
+		text-align: left;
+		top: 0;
+	}
+
+	&.top-center {
+		text-align: center;
+		top: 0;
+	}
+
+	&.top-right {
+		text-align: right;
+		top: 0;
+	}
+
+	&.center-left {
+		text-align: left;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	&.center-center {
+		text-align: center;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	&.center-right {
+		text-align: right;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	&.bottom-left {
+		text-align: left;
+		bottom: 0;
+	}
+
+	&.bottom-center {
+		text-align: center;
+		bottom: 0;
+	}
+
+	&.bottom-right {
+		text-align: right;
+		bottom: 0;
+	}
+
+	.slideTitle {
+		position: static !important;
+		margin-bottom: 15px;
+	}
+
+	.slideDesc {
+		position: static !important;
+		margin-bottom: 20px;
+	}
+
+	.slideBtn {
+		position: static !important;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
 .wp-block-csb-content-slider-block {
 	.dashicons {
 		font-family: dashicons !important;
@@ -34,14 +107,12 @@
 						width: auto;
 						color: #fff;
 						margin: 0;
-						position: absolute !important;
 					}
 
 					.slideDesc {
 						width: auto;
 						color: #fff;
 						margin: 0;
-						position: absolute !important;
 					}
 
 					.slideBtn {
@@ -50,79 +121,31 @@
 						text-decoration: none;
 						font-weight: 600;
 						transition: all .4s ease-in-out;
+					}
+
+					// Alignment matrix
+					&:not(.customLayout) {
+						@include csbStackedContent;
+					}
+				}
+			}
+
+			// Dragged content: each element at its own offsets (Style.js)
+			@media screen and (min-width: 769px) {
+				.swiper-slide .slideContent.customLayout {
+
+					.slideTitle,
+					.slideDesc,
+					.slideBtn {
 						position: absolute !important;
 					}
 				}
 			}
 
+			// Up to 768px every slide stacks
 			@media screen and (max-width: 768px) {
-				.swiper-slide {
-					.slideContent {
-						height: auto;
-						padding: 30px 50px;
-
-						&.top-left {
-							text-align: left;
-							top: 0;
-						}
-
-						&.top-center {
-							text-align: center;
-							top: 0;
-						}
-
-						&.top-right {
-							text-align: right;
-							top: 0;
-						}
-
-						&.center-left {
-							text-align: left;
-							top: 50%;
-							transform: translateY(-50%);
-						}
-
-						&.center-center {
-							text-align: center;
-							top: 50%;
-							transform: translateY(-50%);
-						}
-
-						&.center-right {
-							text-align: right;
-							top: 50%;
-							transform: translateY(-50%);
-						}
-
-						&.bottom-left {
-							text-align: left;
-							bottom: 0;
-						}
-
-						&.bottom-center {
-							text-align: center;
-							bottom: 0;
-						}
-
-						&.bottom-right {
-							text-align: right;
-							bottom: 0;
-						}
-
-						.slideTitle {
-							position: static !important;
-							margin-bottom: 15px;
-						}
-
-						.slideDesc {
-							position: static !important;
-							margin-bottom: 20px;
-						}
-
-						.slideBtn {
-							position: static !important;
-						}
-					}
+				.swiper-slide .slideContent {
+					@include csbStackedContent;
 				}
 			}
 		}
