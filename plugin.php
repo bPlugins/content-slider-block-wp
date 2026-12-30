@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Content Slider Block
  * Description: Display your goal to your visitor in a beautiful way with content slider block.
- * Version: 3.3.0
+ * Version: 3.3.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/content-slider-block/
@@ -43,7 +43,7 @@ $csb_pro_is_active = static function () {
 // While Pro is active it provides the block and its settings, so this plugin loads nothing and shows no notice.
 if ( ! function_exists( 'csb_fs' ) && ! $csb_pro_is_active() ) {
 	// Constant
-	define( 'CSB_VERSION', '3.3.0' );
+	define( 'CSB_VERSION', '3.3.1' );
 	define( 'CSB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'CSB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

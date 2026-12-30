@@ -1,6 +1,6 @@
 // Content Slider Block
 .wp-block-csb-content-slider-block {
-	.mouse {
+	.csbMouse {
 		position: absolute;
 		height: 100%;
 		width: 100%;
@@ -10,18 +10,18 @@
 	.csbContentSlider {
 		.swiper-slide {
 
-			.slideTitle,
-			.slideDesc,
-			.slideBtn {
+			.csbSlideTitle,
+			.csbSlideDesc,
+			.csbSlideBtn {
 				cursor: move;
 			}
 
 			// Up to 768px the content is in normal flow and can't be dragged
 			@media screen and (max-width: 768px) {
 
-				.slideTitle,
-				.slideDesc,
-				.slideBtn {
+				.csbSlideTitle,
+				.csbSlideDesc,
+				.csbSlideBtn {
 					cursor: auto;
 				}
 			}

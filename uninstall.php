@@ -13,6 +13,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Freemius Lite: remove the opt-in data it stored for this plugin (whatever the setting below). Nothing is sent anywhere.
+if ( file_exists( __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php' ) ) {
+	require_once __DIR__ . '/vendor/freemius-lite/inc/Uninstall.php';
+	fs_lite_uninstall( 'content-slider-block' );
+}
+
 // Everything the plugin stores is in csbOptions. Earlier versions kept the uninstall choice in csb_options.
 $csb_options = get_option( 'csbOptions', false );
 if ( is_array( $csb_options ) ) {

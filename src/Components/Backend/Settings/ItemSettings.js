@@ -44,7 +44,7 @@ const ItemSettings = ({ attributes, setAttributes, arrKey, index, setActiveIndex
 		</PanelRow>
 		<small>{__('You can also drag the title, description and button in the Desktop preview. On tablets and phones the content follows this alignment.', 'content-slider-block')}</small>
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Title:', 'content-slider-block')}</Label>
 			<TextControl value={title} onChange={val => updateSlide(index, 'title', val)} placeholder={__('Slide title', 'content-slider-block')} />
 		</PanelRow>
@@ -56,7 +56,7 @@ const ItemSettings = ({ attributes, setAttributes, arrKey, index, setActiveIndex
 
 		<ColorControl label={__('Description Color:', 'content-slider-block')} value={descColor} onChange={val => updateSlide(index, 'descColor', val)} defaultColor='#fff' />
 
-		<PanelRow className='mt20'>
+		<PanelRow className='bPlMT20'>
 			<Label className=''>{__('Button Text:', 'content-slider-block')}</Label>
 			<TextControl value={btnText} onChange={val => updateSlide(index, 'btnText', val)} placeholder={__('Button label', 'content-slider-block')} />
 		</PanelRow>

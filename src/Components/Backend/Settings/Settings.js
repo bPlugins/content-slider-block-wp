@@ -66,7 +66,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 
 					<PanelBody title={__('Layout Settings', 'content-slider-block')} {...panelBodyIF}>
 						<PanelRow>
-							<Label className='mb5'>{__('Columns:', 'content-slider-block')}</Label>
+							<Label className='bPlMB5'>{__('Columns:', 'content-slider-block')}</Label>
 							<Device />
 						</PanelRow>
 						<RangeControl value={columns[device]} onChange={val => { setAttributes({ columns: { ...columns, [device]: val } }) }} min={1} max={6} step={1} beforeIcon='grid-view' />
@@ -74,9 +74,9 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<Label>{__('Column Gap:', 'content-slider-block')}</Label>
 						<RangeControl value={columnGap} onChange={val => setAttributes({ columnGap: val })} min={0} max={250} step={1} beforeIcon='arrow-right-alt' />
 
-						<UnitControl className='mt20' label={__('Width:', 'content-slider-block')} labelPosition='left' value={sliderWidth} onChange={val => setAttributes({ sliderWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Width:', 'content-slider-block')} labelPosition='left' value={sliderWidth} onChange={val => setAttributes({ sliderWidth: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<UnitControl className='mt20' label={__('Height:', 'content-slider-block')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />
+						<UnitControl className='bPlMT20' label={__('Height:', 'content-slider-block')} labelPosition='left' value={sliderHeight} onChange={val => setAttributes({ sliderHeight: val })} units={[pxUnit(), emUnit(), vhUnit()]} />
 					</PanelBody>
 				</>}
 
@@ -85,7 +85,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 					<PanelBody className='bPlPanelBody' title={__('Basic Options', 'content-slider-block')}>
 						<ToggleControl label={__('Enable Loop', 'content-slider-block')} checked={isLoop} onChange={val => setAttributes({ isLoop: val })} />
 
-						<ToggleControl className='mt10' label={__('Enable Touch Move', 'content-slider-block')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
+						<ToggleControl className='bPlMT10' label={__('Enable Touch Move', 'content-slider-block')} checked={isTouchMove} onChange={val => setAttributes({ isTouchMove: val })} />
 						<small>{__('Switch slide with grab in anywhere in slide', 'content-slider-block')}</small>
 						<small>{__('Touch Move will not work in backend', 'content-slider-block')}</small>
 
@@ -131,9 +131,9 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<ToggleControl label={__('Show Pagination', 'content-slider-block')} checked={isPage} onChange={val => setAttributes({ isPage: val })} />
 
 						{isPage && <>
-							<ToggleControl className='mt10' label={__('Enable Pagination Clickable', 'content-slider-block')} checked={isPageClickable} onChange={val => setAttributes({ isPageClickable: val })} />
+							<ToggleControl className='bPlMT10' label={__('Enable Pagination Clickable', 'content-slider-block')} checked={isPageClickable} onChange={val => setAttributes({ isPageClickable: val })} />
 
-							<ToggleControl className='mt10' label={__('Enable Pagination Dynamic Bullets', 'content-slider-block')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
+							<ToggleControl className='bPlMT10' label={__('Enable Pagination Dynamic Bullets', 'content-slider-block')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
 
 							<Notice status='premium' isIcon={true}>{__('Unlock device-specific visibility controls (Show on Tablet/Mobile) for Pagination with Premium version.', 'content-slider-block')}</Notice>
 						</>}
@@ -155,9 +155,9 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						{isPage && <>
 							<ColorControl label={__('Pagination Bullets Color:', 'content-slider-block')} value={pageColor} onChange={val => setAttributes({ pageColor: val })} defaultColor='#fff' />
 
-							<UnitControl className='mt20' label={__('Pagination Width:', 'content-slider-block')} labelPosition='left' value={pageWidth} onChange={val => setAttributes({ pageWidth: val })} units={[pxUnit(), emUnit()]} />
+							<UnitControl className='bPlMT20' label={__('Pagination Width:', 'content-slider-block')} labelPosition='left' value={pageWidth} onChange={val => setAttributes({ pageWidth: val })} units={[pxUnit(), emUnit()]} />
 
-							<UnitControl className='mt20' label={__('Pagination Height:', 'content-slider-block')} labelPosition='left' value={pageHeight} onChange={val => setAttributes({ pageHeight: val })} units={[pxUnit(), emUnit()]} />
+							<UnitControl className='bPlMT20' label={__('Pagination Height:', 'content-slider-block')} labelPosition='left' value={pageHeight} onChange={val => setAttributes({ pageHeight: val })} units={[pxUnit(), emUnit()]} />
 
 							<BorderControl label={__('Pagination Border:', 'content-slider-block')} value={pageBorder} onChange={val => setAttributes({ pageBorder: val })} defaults={{ radius: '50%' }} />
 						</>}
@@ -184,11 +184,11 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<ToggleControl label={__('Show Button', 'content-slider-block')} checked={isBtn} onChange={val => setAttributes({ isBtn: val })} />
 
 						{isBtn && <>
-							<ToggleControl className='mt10' label={__('Open link in new tab', 'content-slider-block')} checked={'_blank' === linkTarget ? true : false} onChange={val => setAttributes({ linkTarget: val ? '_blank' : '' })} />
+							<ToggleControl className='bPlMT10' label={__('Open link in new tab', 'content-slider-block')} checked={'_blank' === linkTarget ? true : false} onChange={val => setAttributes({ linkTarget: val ? '_blank' : '' })} />
 
 							<Typography value={btnTypo} onChange={val => setAttributes({ btnTypo: val })} defaults={{ fontSize: { desktop: 16, tablet: 16, mobile: 16 } }} />
 
-							<SpaceControl className='mt20' label={__('Padding:', 'content-slider-block')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '12px', horizontal: '35px' }} />
+							<SpaceControl className='bPlMT20' label={__('Padding:', 'content-slider-block')} value={btnPadding} onChange={val => setAttributes({ btnPadding: val })} defaults={{ vertical: '12px', horizontal: '35px' }} />
 
 							<BorderControl label={__('Border:', 'content-slider-block')} value={btnBorder} onChange={val => setAttributes({ btnBorder: val })} defaults={{ radius: '3px' }} />
 						</>}
@@ -212,10 +212,11 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 		</BlockControls>
 	</>;
 };
+// The Widgets and Customizer editors have no core/editor store: the slider is shown as on desktop there
 export default withSelect((select) => {
-	const { getDeviceType } = select('core/editor');
+	const editor = select('core/editor');
 
 	return {
-		device: getDeviceType()?.toLowerCase()
+		device: editor?.getDeviceType?.()?.toLowerCase() || 'desktop'
 	}
 })(Settings);

@@ -48,7 +48,7 @@ const Edit = props => {
 		const doc = document.querySelector('iframe[name="editor-canvas"]')?.contentDocument || document;
 
 		slides?.length && slides.map((slide, index) => {
-			const contentEl = doc.querySelector(`#${id} .${prefix} .slide-${index}:not(.swiper-slide-duplicate) .slideContent`);
+			const contentEl = doc.querySelector(`#${id} .${prefix} .csbSlide${index}:not(.swiper-slide-duplicate) .csbSlideContent`);
 			if (!contentEl) return;
 
 			// Stacked content (alignment matrix): each element is placed where it is before a drag can start, so the others stay put
@@ -60,7 +60,7 @@ const Edit = props => {
 					const win = contentEl.ownerDocument.defaultView;
 					// Up to 768px wide the content is in normal flow and isn't dragged
 					if (0 !== event.button || win.matchMedia('(max-width: 768px)').matches) return;
-					if (-1 === childIndex(event.target?.closest?.('.slideContent > *'))) return;
+					if (-1 === childIndex(event.target?.closest?.('.csbSlideContent > *'))) return;
 
 					state.restore = freeStackedContent(contentEl);
 					state.isDragging = false;
@@ -149,7 +149,7 @@ const Edit = props => {
 		<Settings attributes={attributes} setAttributes={setAttributes} clientId={clientId} activeIndex={activeIndex} setActiveIndex={setActiveIndex} id={id} />
 
 		<div {...blockProps} ref={mergedRef}>
-			{!isSelected && <div className='mouse'></div>}
+			{!isSelected && <div className='csbMouse'></div>}
 
 			<Style attributes={attributes} id={id} />
 
