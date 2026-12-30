@@ -82,6 +82,21 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			version: '3.3.1 - 30 Dec 2026',
+			type: 'update',
+			list: [
+				'<strong>Security:</strong> The slider id is checked before it goes into the slider\'s styles.',
+				'<strong>Fix:</strong> Open link in new tab now opens the button link in a new tab.',
+				'<strong>Fix:</strong> The block no longer breaks in the Widgets editor.',
+				'<strong>Improvement:</strong> The readme names Freemius under External services.',
+				'<strong>Improvement:</strong> All CSS classes use the plugin\'s own csb prefix.',
+				'<strong>Improvement:</strong> New icon on the Pro notices and the dashboard.',
+				'<strong>Improvement:</strong> Smaller scripts: Immer is bundled once and unused code is removed.',
+				'<strong>Improvement:</strong> New block thumbnail; the translation template lists only strings in use.',
+				'<strong>Update:</strong> Freemius Lite SDK 2.3.5; the readme lists current library versions.'
+			]
+		},
+		{
 			version: '3.3.0 - 20 Dec 2026',
 			type: 'update',
 			list: [
@@ -162,7 +177,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '3.1.6 - 2 Nov 2024',
 			type: 'fix',
 			list: [
-				'Fix ShortCode Issue'
+				'Fix ShortCode Issue (Pro)'
 			]
 		}
 	],

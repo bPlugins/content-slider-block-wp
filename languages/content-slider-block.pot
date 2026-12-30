@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Slider Block 3.3.0\n"
+"Project-Id-Version: Content Slider Block 3.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-slider-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T03:45:47+00:00\n"
+"POT-Creation-Date: 2026-12-30T08:38:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: content-slider-block\n"
@@ -96,6 +96,16 @@ msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
@@ -236,16 +246,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
@@ -605,6 +605,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Buy Now"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "No plans available right now."
 msgstr ""
 
@@ -621,6 +626,26 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "/yr"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
 #: build/index.js:1
@@ -770,27 +795,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Data deletion is enabled"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Your data is protected"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "All plugin data will be permanently removed if the plugin is uninstalled."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -828,11 +838,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Read Documentation →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -944,43 +949,8 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Inline Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert your video link.."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loop"
-msgstr ""
-
 #: build/index.js:1
 msgid "Background"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Color"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Image"
 msgstr ""
 
 #: build/index.js:1
@@ -988,27 +958,7 @@ msgid "Position"
 msgstr ""
 
 #: build/index.js:1
-msgid "X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Attachment"
-msgstr ""
-
-#: build/index.js:1
 msgid "Repeat"
-msgstr ""
-
-#: build/index.js:1
-msgid "Size"
-msgstr ""
-
-#: build/index.js:1
-msgid "Width"
 msgstr ""
 
 #: build/index.js:1
@@ -1020,22 +970,6 @@ msgid "Scroll"
 msgstr ""
 
 #: build/index.js:1
-msgid "Center Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Center"
-msgstr ""
-
-#: build/index.js:1
 msgid "Top Left"
 msgstr ""
 
@@ -1044,27 +978,7 @@ msgid "Top Right"
 msgstr ""
 
 #: build/index.js:1
-msgid "Bottom Center"
-msgstr ""
-
-#: build/index.js:1
 msgid "Bottom Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "No-Repeat"
 msgstr ""
 
 #: build/index.js:1
@@ -1088,10 +1002,6 @@ msgid "Custom"
 msgstr ""
 
 #: build/index.js:1
-msgid "Color"
-msgstr ""
-
-#: build/index.js:1
 msgid "Gradient"
 msgstr ""
 
@@ -1099,18 +1009,10 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: build/index.js:1
-msgid "Video"
-msgstr ""
-
 #. %d: Slide number.
 #: build/index.js:1
 #, js-format
 msgid "Button %d"
-msgstr ""
-
-#: build/index.js:1
-msgid "Button Group"
 msgstr ""
 
 #: build/index.js:1
@@ -1166,7 +1068,7 @@ msgid "Solid"
 msgstr ""
 
 #: build/index.js:1
-msgid "Edit Content"
+msgid "Options"
 msgstr ""
 
 #: build/index.js:1
@@ -1238,63 +1140,7 @@ msgid "Radius:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Replace"
-msgstr ""
-
-#: build/index.js:1
 msgid "Remove"
-msgstr ""
-
-#: build/index.js:1
-msgid "Alt Text (Alternative Text):"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Edit Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid " Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shadow"
-msgstr ""
-
-#: build/index.js:1
-msgid "Horizontal Offset:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Vertical Offset:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur cannot be negative value!"
-msgstr ""
-
-#: build/index.js:1
-msgid "Spreed:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shadow Inset?"
 msgstr ""
 
 #: build/index.js:1
@@ -1326,51 +1172,15 @@ msgid "Space:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Sides"
+msgstr ""
+
+#: build/index.js:1
 msgid "Vertical, Horizontal"
 msgstr ""
 
 #: build/index.js:1
 msgid "Top, Right, Bottom, Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Gradient Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Linear"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Ellipse"
-msgstr ""
-
-#: build/index.js:1
-msgid "Circle"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Angle"
 msgstr ""
 
 #: build/index.js:1
@@ -1383,62 +1193,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Other Plugins"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Icon:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search & Select Icon"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Type:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Color:"
-msgstr ""
-
-#: build/index.js:1
-msgid "All Icons"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Library"
-msgstr ""
-
-#: build/index.js:1
-msgid "Filter by name..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Could not load the icons. Please close and reopen the library to try again."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loading icons..."
-msgstr ""
-
-#: build/index.js:1
-msgid "No icons found matching your search."
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert"
-msgstr ""
-
-#: build/index.js:1
-msgid "Duplicate"
-msgstr ""
-
-#: build/index.js:1
-msgid "Item"
 msgstr ""
 
 #. 1: Item label, e.g. Card. 2: Item number.
@@ -1454,37 +1208,11 @@ msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
-msgid "Loading..."
+msgid "Duplicate"
 msgstr ""
 
 #: build/index.js:1
-msgid "Choose"
-msgstr ""
-
-#: build/index.js:1
-msgid "Paste or type a image URL"
-msgstr ""
-
-#. %s: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload %s"
-msgstr ""
-
-#. 1: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload a %1$s or paste/write %1$s url to get started."
-msgstr ""
-
-#: build/index.js:1
-msgid "Or"
-msgstr ""
-
-#: build/index.js:1
-msgid "URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Apply"
+msgid "Item"
 msgstr ""
 
 #: build/index.js:1
@@ -1496,115 +1224,11 @@ msgid "Normal"
 msgstr ""
 
 #: build/index.js:1
-msgid "Multiply"
-msgstr ""
-
-#: build/index.js:1
-msgid "Screen"
-msgstr ""
-
-#: build/index.js:1
-msgid "Darken"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lighten"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Dodge"
-msgstr ""
-
-#: build/index.js:1
-msgid "Luminosity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable"
-msgstr ""
-
-#: build/index.js:1
-msgid "Overlay"
-msgstr ""
-
-#: build/index.js:1
-msgid "Overlay Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Opacity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blend Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "CSS Filter"
-msgstr ""
-
-#: build/index.js:1
 msgid "None"
 msgstr ""
 
 #: build/index.js:1
-msgid "Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backdrop Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur"
-msgstr ""
-
-#: build/index.js:1
-msgid "Brightness"
-msgstr ""
-
-#: build/index.js:1
-msgid "Contrast"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saturation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Z Index"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select an option"
-msgstr ""
-
-#: build/index.js:1
-msgid "Separator"
-msgstr ""
-
-#: build/index.js:1
 msgid "Height:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add New Shadow"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shadow:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sort:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Drag and drop to sort"
 msgstr ""
 
 #: build/index.js:1
@@ -1697,10 +1321,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Oblique"
-msgstr ""
-
-#: build/index.js:1
-msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
 #: build/index.js:1
@@ -2058,10 +1678,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Unlock device-specific visibility controls (Show on Tablet/Mobile) for Navigation with Premium version."
-msgstr ""
-
-#: build/index.js:1
-msgid "Options"
 msgstr ""
 
 #: build/index.js:1

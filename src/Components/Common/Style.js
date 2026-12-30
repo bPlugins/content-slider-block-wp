@@ -22,9 +22,9 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS('', titleTypo)?.googleFontLink}
 		${getTypoCSS('', descTypo)?.googleFontLink}
 		${getTypoCSS('', btnTypo)?.googleFontLink}
-		${getTypoCSS(`${gSlideSl} .slideTitle`, titleTypo)?.styles}
-		${getTypoCSS(`${gSlideSl} .slideDesc`, descTypo)?.styles}
-		${getTypoCSS(`${gSlideSl} .slideBtn`, btnTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .csbSlideTitle`, titleTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .csbSlideDesc`, descTypo)?.styles}
+		${getTypoCSS(`${gSlideSl} .csbSlideBtn`, btnTypo)?.styles}
 
 		${mainSl}{
 			text-align: ${align};
@@ -35,7 +35,7 @@ const Style = ({ attributes, id }) => {
 			height: ${css(sliderHeight)};
 		}
 
-		${gSlideSl} .slideBtn{
+		${gSlideSl} .csbSlideBtn{
 			padding: ${getSpaceCSS(btnPadding)};
 			${getBorderCSS(btnBorder)}
 		}
@@ -71,8 +71,8 @@ const Style = ({ attributes, id }) => {
 		${slides.map((item, index) => {
 			const { background, titleColor, descColor, btnColors, btnHovColors } = item;
 
-			const slideSl = `${mainSl} .swiper-wrapper .slide-${index}`;
-			const contentSl = `${slideSl} .slideContent`;
+			const slideSl = `${mainSl} .swiper-wrapper .csbSlide${index}`;
+			const contentSl = `${slideSl} .csbSlideContent`;
 
 			// Dragged content: each shown element by its own position, so hiding one doesn't move the others.
 			// Otherwise the elements stack (style.scss), aligned by the slide's position class.
@@ -98,16 +98,16 @@ const Style = ({ attributes, id }) => {
 				${slideSl}{
 					${getBackgroundCSS(background)}
 				}
-				${slideSl} .slideTitle{
+				${slideSl} .csbSlideTitle{
 					color: ${css(titleColor) || '#fff'};
 				}
-				${slideSl} .slideDesc{
+				${slideSl} .csbSlideDesc{
 					color: ${css(descColor) || '#fff'};
 				}
-				${slideSl} .slideBtn{
+				${slideSl} .csbSlideBtn{
 					${getColorsCSS(btnColors) || `color: #fff; background: ${primaryColor};`}
 				}
-				${slideSl} .slideBtn:hover{
+				${slideSl} .csbSlideBtn:hover{
 					${getColorsCSS(btnHovColors) || `color: #fff; background: ${secondaryColor};`}
 				}
 				${childElPositionCSS}

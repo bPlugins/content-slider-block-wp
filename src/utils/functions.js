@@ -1,74 +1,14 @@
-export const calcPercentage = (child, parent) => 100 * parseFloat(child / parent);
-
-export const elWidth = el => parseInt(el?.clientWidth);
-export const elHeight = el => parseInt(el?.clientHeight);
-export const childPositionSet = (position, contentEl, childPositionsForOld, isBackend = false, resetPosition) => {
-	const contentChildEls = contentEl?.children || [];
-
-	if (contentChildEls?.length) {
-		const revI = [...Array(contentChildEls.length).keys()].reverse();
-		const middleI = Math.ceil(contentChildEls.length / 2 - 1);
-		const beforeMiddleRevI = [...Array(middleI).keys()].reverse();
-		for (let i = 0; i < contentChildEls.length; i++) {
-			const contentChildWidthPer = calcPercentage(elWidth(contentChildEls[i]), elWidth(contentEl));
-			const contentChildHeightPer = calcPercentage(elHeight(contentChildEls[i]), elHeight(contentEl));
-
-			if (0 < contentChildWidthPer && 0 < contentChildHeightPer && isFinite(contentChildWidthPer) && isFinite(contentChildHeightPer)) {
-				const verticalLeft = 5.8;
-				const verticalCenter = (50 - (contentChildWidthPer / 2));
-				const verticalRight = (100 - contentChildWidthPer - verticalLeft);
-
-				const horizontalTop = ((i + 1) * 11);
-				const horizontalCenterQuery = i === middleI ? 50 : i < middleI ? 50 - (11 * (beforeMiddleRevI[i] + 1)) : 50 + (11 * (i - middleI));
-				const horizontalCenter = (horizontalCenterQuery - (contentChildHeightPer / 2));
-				const horizontalBottom = (100 - (11 * (i + 1)) - contentChildHeightPer);
-
-				switch (position) {
-					case 'top left':
-						childPositionsForOld(i, horizontalTop, verticalLeft);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'top center':
-						childPositionsForOld(i, horizontalTop, verticalCenter);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'top right':
-						childPositionsForOld(i, horizontalTop, verticalRight);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'center left':
-						childPositionsForOld(i, horizontalCenter, verticalLeft);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'center center':
-						childPositionsForOld(i, horizontalCenter, verticalCenter);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'center right':
-						childPositionsForOld(i, horizontalCenter, verticalRight);
-						isBackend && i + 1 === contentChildEls.length && resetPosition();
-						break;
-					case 'bottom left':
-						childPositionsForOld(revI[i], horizontalBottom, verticalLeft);
-						isBackend && 0 === revI[i] && resetPosition();
-						break;
-					case 'bottom center':
-						childPositionsForOld(revI[i], horizontalBottom, verticalCenter);
-						isBackend && 0 === revI[i] && resetPosition();
-						break;
-					case 'bottom right':
-						childPositionsForOld(revI[i], horizontalBottom, verticalRight);
-						isBackend && 0 === revI[i] && resetPosition();
-						break;
-				}
-			}
-		}
-	}
-}
-
 // The slide's elements in their fixed order. A slide with elementPositions keeps one childPositions entry per element,
 // in this order, whether the element is shown or not. Slides saved without it kept one entry per shown element.
-export const childClasses = ['slideTitle', 'slideDesc', 'slideBtn'];
+export const childClasses = ['csbSlideTitle', 'csbSlideDesc', 'csbSlideBtn'];
+
+// The slide content's class for its alignment matrix position: 'top left' → csbTopLeft
+export const positionClass = position => {
+	const [vertical, horizontal] = /^(top|center|bottom) (left|center|right)$/.test(position || '') ? position.split(' ') : ['center', 'center'];
+	const word = text => text.charAt(0).toUpperCase() + text.slice(1);
+
+	return `csb${word(vertical)}${word(horizontal)}`;
+}
 
 export const defaultChildPositions = [
 	{
@@ -154,7 +94,7 @@ const visibleBox = (el, parentRect) => {
 	const rect = el.getBoundingClientRect();
 	let { left, width } = rect;
 
-	if (!el.classList.contains('slideBtn')) {
+	if (!el.classList.contains('csbSlideBtn')) {
 		const range = el.ownerDocument.createRange();
 		range.selectNodeContents(el);
 		const textRect = range.getBoundingClientRect();

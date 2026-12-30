@@ -14,8 +14,13 @@ setGoogleFonts(getGoogleFonts());
 
 document.addEventListener('DOMContentLoaded', () => {
 	const sliderEls = document.querySelectorAll('.wp-block-csb-content-slider-block');
-	sliderEls.forEach(sliderEl => {
+	sliderEls.forEach((sliderEl, index) => {
 		const attributes = JSON.parse(sliderEl.dataset.attributes);
+
+		// The id goes into the <style> selectors: anything but a plain id is replaced
+		if (!/^[A-Za-z][\w-]*$/.test(sliderEl.id)) {
+			sliderEl.id = `csbContentSlider-view-${index + 1}`;
+		}
 
 		createRoot(sliderEl).render(<>
 			<Style attributes={attributes} id={sliderEl.id} />

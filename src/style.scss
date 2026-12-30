@@ -5,65 +5,65 @@
 	height: auto;
 	padding: 30px 50px;
 
-	&.top-left {
+	&.csbTopLeft {
 		text-align: left;
 		top: 0;
 	}
 
-	&.top-center {
+	&.csbTopCenter {
 		text-align: center;
 		top: 0;
 	}
 
-	&.top-right {
+	&.csbTopRight {
 		text-align: right;
 		top: 0;
 	}
 
-	&.center-left {
+	&.csbCenterLeft {
 		text-align: left;
 		top: 50%;
 		transform: translateY(-50%);
 	}
 
-	&.center-center {
+	&.csbCenterCenter {
 		text-align: center;
 		top: 50%;
 		transform: translateY(-50%);
 	}
 
-	&.center-right {
+	&.csbCenterRight {
 		text-align: right;
 		top: 50%;
 		transform: translateY(-50%);
 	}
 
-	&.bottom-left {
+	&.csbBottomLeft {
 		text-align: left;
 		bottom: 0;
 	}
 
-	&.bottom-center {
+	&.csbBottomCenter {
 		text-align: center;
 		bottom: 0;
 	}
 
-	&.bottom-right {
+	&.csbBottomRight {
 		text-align: right;
 		bottom: 0;
 	}
 
-	.slideTitle {
+	.csbSlideTitle {
 		position: static !important;
 		margin-bottom: 15px;
 	}
 
-	.slideDesc {
+	.csbSlideDesc {
 		position: static !important;
 		margin-bottom: 20px;
 	}
 
-	.slideBtn {
+	.csbSlideBtn {
 		position: static !important;
 	}
 
@@ -73,10 +73,6 @@
 }
 
 .wp-block-csb-content-slider-block {
-	.dashicons {
-		font-family: dashicons !important;
-	}
-
 	overflow: hidden;
 
 	* {
@@ -95,7 +91,7 @@
 				display: block;
 				position: relative;
 
-				.slideContent {
+				.csbSlideContent {
 					position: absolute;
 					width: 100%;
 					max-width: 100%;
@@ -103,19 +99,19 @@
 					text-align: center;
 					box-sizing: border-box;
 
-					.slideTitle {
+					.csbSlideTitle {
 						width: auto;
 						color: #fff;
 						margin: 0;
 					}
 
-					.slideDesc {
+					.csbSlideDesc {
 						width: auto;
 						color: #fff;
 						margin: 0;
 					}
 
-					.slideBtn {
+					.csbSlideBtn {
 						width: auto;
 						display: inline-block;
 						text-decoration: none;
@@ -124,7 +120,7 @@
 					}
 
 					// Alignment matrix
-					&:not(.customLayout) {
+					&:not(.csbCustomLayout) {
 						@include csbStackedContent;
 					}
 				}
@@ -132,11 +128,11 @@
 
 			// Dragged content: each element at its own offsets (Style.js)
 			@media screen and (min-width: 769px) {
-				.swiper-slide .slideContent.customLayout {
+				.swiper-slide .csbSlideContent.csbCustomLayout {
 
-					.slideTitle,
-					.slideDesc,
-					.slideBtn {
+					.csbSlideTitle,
+					.csbSlideDesc,
+					.csbSlideBtn {
 						position: absolute !important;
 					}
 				}
@@ -144,7 +140,7 @@
 
 			// Up to 768px every slide stacks
 			@media screen and (max-width: 768px) {
-				.swiper-slide .slideContent {
+				.swiper-slide .csbSlideContent {
 					@include csbStackedContent;
 				}
 			}

@@ -23,6 +23,13 @@ const swiperAlias = (() => {
 	}
 })();
 
+// Immer is imported by the plugin and by the shared bpl-tools, each with its own node_modules: one copy is bundled
+const immerAlias = { immer: path.join(__dirname, 'node_modules', 'immer') };
+
+// Slide sorting is a Pro feature: the free build swaps the shared sorting components (dnd-kit) for an empty one
+const { NormalModuleReplacementPlugin } = require('webpack');
+const noSortable = new NormalModuleReplacementPlugin(/[\\/](ItemsPanel[\\/]Sortable|SortableControl[\\/]SortableControl)(\.js)?$/, path.resolve(__dirname, 'src/build-tools/no-sortable.js'));
+
 // Swiper 14's CSS uses native CSS nesting, which older browsers (Safari < 16.5, Chrome < 120) drop.
 // postcss-nesting flattens it before the default PostCSS plugins (autoprefixer, cssnano) run.
 const withNesting = rules => rules.map(rule => Array.isArray(rule.use) ? {
@@ -44,7 +51,7 @@ module.exports = {
 	},
 	resolve: {
 		...defaultConfig.resolve,
-		alias: { ...defaultConfig.resolve?.alias, ...swiperAlias }
+		alias: { ...defaultConfig.resolve?.alias, ...swiperAlias, ...immerAlias }
 	},
 	entry: {
 		...defaultConfig.entry(),
@@ -52,6 +59,7 @@ module.exports = {
 	},
 	plugins: [
 		...plugins,
+		noSortable,
 		new ESLintPlugin()
 	],
 	optimization: {}
