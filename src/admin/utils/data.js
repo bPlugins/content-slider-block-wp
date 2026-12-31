@@ -85,15 +85,18 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '3.3.1 - 30 Dec 2026',
 			type: 'update',
 			list: [
-				'<strong>Security:</strong> The slider id is checked before it goes into the slider\'s styles.',
+				'<strong>Security:</strong> The slider id is checked before it goes into the slider\'s styles, and colours and image links are checked in the editor too.',
+				'<strong>Security:</strong> Slider data in the page is escaped more strictly.',
 				'<strong>Fix:</strong> Open link in new tab now opens the button link in a new tab.',
 				'<strong>Fix:</strong> The block no longer breaks in the Widgets editor.',
+				'<strong>Fix:</strong> Sliders without an alignment no longer get a bare align class.',
+				'<strong>Fix:</strong> Links on the Our Plugins page open the right admin screens.',
 				'<strong>Improvement:</strong> The readme names Freemius under External services.',
 				'<strong>Improvement:</strong> All CSS classes use the plugin\'s own csb prefix.',
-				'<strong>Improvement:</strong> New icon on the Pro notices and the dashboard.',
+				'<strong>Improvement:</strong> Clearer Pro notes with a new icon, also on the dashboard.',
 				'<strong>Improvement:</strong> Smaller scripts: Immer is bundled once and unused code is removed.',
 				'<strong>Improvement:</strong> New block thumbnail; the translation template lists only strings in use.',
-				'<strong>Update:</strong> Freemius Lite SDK 2.3.5; the readme lists current library versions.'
+				'<strong>Update:</strong> Swiper 14.6.0 and Freemius Lite SDK 2.3.5; the readme lists current library versions.'
 			]
 		},
 		{
@@ -123,7 +126,7 @@ export const welcomeInfo = (adminUrl) => ({
 		},
 		{
 			version: '3.2.3 - 17 Nov 2026',
-			type: 'new',
+			type: 'fix',
 			list: [
 				'<strong>Improvement:</strong> Fix minor issues.'
 			]
@@ -278,8 +281,7 @@ export const demoInfo = {
 export const settingsInfo = {
 	ajaxAction: 'csbSaveUninstallOption',
 	cleanupItems: [
-		__('Plugin settings, including Load Google Fonts and "Delete data on uninstall"', 'content-slider-block'),
-		__('Which users dismissed the Black Friday banner', 'content-slider-block')
+		__('Plugin settings, including Load Google Fonts and "Delete data on uninstall"', 'content-slider-block')
 	]
 }
 

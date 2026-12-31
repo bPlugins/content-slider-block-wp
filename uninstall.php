@@ -47,7 +47,7 @@ foreach ( get_plugins() as $csb_plugin_file => $csb_plugin_data ) {
 // Saved sliders (the 'csb' post type and its shortcode) belong to Content Slider Block Pro; the free plugin has neither,
 // so it leaves them alone. Pro's own uninstall deletes them.
 
-// Delete the plugin's options: csbOptions (settings and banner dismissals) and those of earlier versions.
+// Delete the plugin's options: csbOptions (settings) and those of earlier versions.
 // The plugin keeps no transients.
 foreach ( [ 'csbOptions', 'csb_options', 'csb_user_type' ] as $csb_option ) {
 	delete_option( $csb_option );

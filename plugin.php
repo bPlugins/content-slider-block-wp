@@ -215,7 +215,7 @@ if ( ! function_exists( 'csb_fs' ) && ! $csb_pro_is_active() ) {
 						'uninstallNonce' => wp_create_nonce( 'csbSaveUninstallOption' ),
 						'googleFonts' => \CSB\Options::googleFonts(),
 						'googleFontsNonce' => wp_create_nonce( 'csbSaveGoogleFonts' ),
-					] ) ); ?>'
+					], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 				></div>
 			<?php }
 		}

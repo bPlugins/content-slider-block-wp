@@ -24,9 +24,9 @@
 		"ship": "bash ../bpl-tools/bin/source-ref.sh check && npm run bundle && bash ../bpl-tools/bin/source-ref.sh stamp && git add -A build languages readme.txt .bpl-tools-ref && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" plugin.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
-		"immer": "^11.2.14",
-		"react-router-dom": "^7.18.7",
-		"swiper": "^14.5.0"
+		"immer": "^11.2.26",
+		"react-router-dom": "^7.18.8",
+		"swiper": "^14.6.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.59.1",
