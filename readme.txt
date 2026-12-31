@@ -200,15 +200,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 3.3.1 - 30 Dec 2026 =
-* **Security:** The slider id is checked before it goes into the slider's styles.
+* **Security:** The slider id is checked before it goes into the slider's styles, and colours and image links are checked in the editor too.
+* **Security:** Slider data in the page is escaped more strictly.
 * **Fix:** Open link in new tab now opens the button link in a new tab.
 * **Fix:** The block no longer breaks in the Widgets editor.
+* **Fix:** Sliders without an alignment no longer get a bare align class.
+* **Fix:** Links on the Our Plugins page open the right admin screens.
 * **Improvement:** The readme names Freemius under External services.
 * **Improvement:** All CSS classes use the plugin's own csb prefix.
-* **Improvement:** New icon on the Pro notices and the dashboard.
+* **Improvement:** Clearer Pro notes with a new icon, also on the dashboard.
 * **Improvement:** Smaller scripts: Immer is bundled once and unused code is removed.
 * **Improvement:** New block thumbnail; the translation template lists only strings in use.
-* **Update:** Freemius Lite SDK 2.3.5; the readme lists current library versions.
+* **Update:** Swiper 14.6.0 and Freemius Lite SDK 2.3.5; the readme lists current library versions.
 
 = 3.3.0 - 20 Dec 2026 =
 * **New:** Settings page with Load Google Fonts and Delete data on uninstall, both off by default.
@@ -329,7 +332,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `package-lock.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/content-slider-block-wp](https://github.com/bPlugins/content-slider-block-wp)
 * **Source of each release:** every release from 3.3.0 on has a [tag](https://github.com/bPlugins/content-slider-block-wp/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
@@ -339,8 +342,8 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 To build it yourself, with Node.js 20.19 or later:
 
 1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `content-slider-block` and `bpl-tools` folders side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `content-slider-block`, run `npm install`, then `npm run build`.
+2. In `bpl-tools`, run `npm ci --legacy-peer-deps`.
+3. In `content-slider-block`, run `npm ci --legacy-peer-deps`, then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
@@ -405,7 +408,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** https://swiperjs.com/
 * **GitHub:** https://github.com/nolimits4web/swiper
 * **License:** MIT – [https://github.com/nolimits4web/swiper/blob/master/LICENSE](https://github.com/nolimits4web/swiper/blob/master/LICENSE)
-* **Version:** 14.5.0
+* **Version:** 14.6.0
 * **Purpose:** Touch slider that powers the slider on the front end and in the editor.
 
 = React Router =

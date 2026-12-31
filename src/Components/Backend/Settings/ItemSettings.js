@@ -70,7 +70,7 @@ const ItemSettings = ({ attributes, setAttributes, arrKey, index, setActiveIndex
 
 		<ColorsControl label={__('Button Hover Colors:', 'content-slider-block')} value={btnHovColors} onChange={val => updateSlide(index, 'btnHovColors', val)} defaults={{ color: '#fff', bg: secondaryColor }} />
 
-		<Notice status='premium' isIcon={true}>{__('Unlock border styling options with Premium version.', 'content-slider-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Unlock border styling options with Pro.', 'content-slider-block')}</Notice>
 	</>
 }
 export default ItemSettings;

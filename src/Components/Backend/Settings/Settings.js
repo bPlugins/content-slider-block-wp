@@ -40,14 +40,12 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 		setActiveIndex(slides.length);
 	}
 
-	const premiumProps = {};
-
 	const panelBodyIF = {
 		className: 'bPlPanelBody',
 		initialOpen: false
 	}
 
-	const itemsProps = { attributes, setAttributes, clientId, arrKey: 'slides', activeIndex, setActiveIndex, premiumProps }
+	const itemsProps = { attributes, setAttributes, clientId, arrKey: 'slides', activeIndex, setActiveIndex }
 
 	return <>
 		<InspectorControls>
@@ -100,7 +98,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<small>{__('Autoplay will not work in backend', 'content-slider-block')}</small>
 
 						{isAutoplay && <>
-							<Notice status='premium' isIcon={true}>{__('Unlock advanced autoplay settings (delay, reverse direction, pause on hover, stop on last slide, etc.) with Premium version.', 'content-slider-block')}</Notice>
+							<Notice status='premium' isIcon={true}>{__('Unlock advanced autoplay settings (delay, reverse direction, pause on hover, stop on last slide, etc.) with Pro.', 'content-slider-block')}</Notice>
 						</>}
 					</PanelBody>
 
@@ -123,7 +121,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<small>{__('To work fade effect properly, set single column per view.', 'content-slider-block')}</small>
 						<br />
 						<small>{__('Some settings may change when effect is changed.', 'content-slider-block')}</small>
-						<Notice status='premium' isIcon={true}>{__('Unlock Cube, Creative, Coverflow, Flip, and Cards transition effects with Premium version.', 'content-slider-block')}</Notice>
+						<Notice status='premium' isIcon={true}>{__('Unlock Cube, Creative, Coverflow, Flip, and Cards transition effects with Pro.', 'content-slider-block')}</Notice>
 					</PanelBody>
 
 
@@ -135,7 +133,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 
 							<ToggleControl className='bPlMT10' label={__('Enable Pagination Dynamic Bullets', 'content-slider-block')} checked={isPageDynamic} onChange={val => setAttributes({ isPageDynamic: val })} />
 
-							<Notice status='premium' isIcon={true}>{__('Unlock device-specific visibility controls (Show on Tablet/Mobile) for Pagination with Premium version.', 'content-slider-block')}</Notice>
+							<Notice status='premium' isIcon={true}>{__('Unlock device-specific visibility controls (Show on Tablet/Mobile) for Pagination with Pro.', 'content-slider-block')}</Notice>
 						</>}
 					</PanelBody>
 
@@ -144,7 +142,7 @@ const Settings = ({ attributes, setAttributes, clientId, activeIndex, setActiveI
 						<ToggleControl label={__('Show Preview Next Button', 'content-slider-block')} checked={isPrevNext} onChange={val => setAttributes({ isPrevNext: val })} />
 
 						{isPrevNext && <>
-							<Notice status='premium' isIcon={true}>{__('Unlock device-specific visibility controls (Show on Tablet/Mobile) for Navigation with Premium version.', 'content-slider-block')}</Notice>
+							<Notice status='premium' isIcon={true}>{__('Unlock device-specific visibility controls (Show on Tablet/Mobile) for Navigation with Pro.', 'content-slider-block')}</Notice>
 						</>}
 					</PanelBody>
 				</>}
